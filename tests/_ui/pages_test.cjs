@@ -9,9 +9,11 @@ const SAMPLE_PARTIAL = process.env.PAGES_SAMPLE_PARTIAL || 'C:/WorkBuddyShared/c
 
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
+  const launchArgs = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--hide-scrollbars'];
+  if (process.env.PAGES_PROXY) launchArgs.push('--disable-http2');
   const browser = await chromium.launch({
     executablePath: CHROME, headless: true,
-    args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--hide-scrollbars']
+    args: launchArgs
   });
   const results = [];
   const errors = [];
@@ -20,7 +22,8 @@ const SAMPLE_PARTIAL = process.env.PAGES_SAMPLE_PARTIAL || 'C:/WorkBuddyShared/c
     console.log(`${cond ? 'PASS' : 'FAIL'} ${name}${detail !== undefined ? ' | ' + JSON.stringify(detail) : ''}`);
   };
 
-  const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1, acceptDownloads: true });
+  const proxyOpt = process.env.PAGES_PROXY ? { proxy: { server: process.env.PAGES_PROXY } } : {};
+  const ctx = await browser.newContext(Object.assign({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1, acceptDownloads: true }, proxyOpt));
   const page = await ctx.newPage();
   page.on('pageerror', e => errors.push('[pageerror] ' + e.message));
   page.on('console', m => { if (m.type() === 'error') errors.push('[console.error] ' + m.text()); });
@@ -35,11 +38,11 @@ const SAMPLE_PARTIAL = process.env.PAGES_SAMPLE_PARTIAL || 'C:/WorkBuddyShared/c
       if (!d) return false;
       const s = d.getState();
       return s.hasTexture && !s.loading && (!id || s.sceneId === id);
-    }, sceneId || null, { timeout: 45000 });
+    }, sceneId || null, { timeout: 90000 });
     await page.waitForTimeout(450);
   };
 
-  await page.goto(BASE, { waitUntil: 'networkidle', timeout: 60000 });
+  await page.goto(BASE, { waitUntil: 'domcontentloaded', timeout: 60000 });
   await waitLoaded('valley');
   check('initial valley scene loaded', true);
 
@@ -188,11 +191,11 @@ const SAMPLE_PARTIAL = process.env.PAGES_SAMPLE_PARTIAL || 'C:/WorkBuddyShared/c
   await page.waitForTimeout(300);
   await page.screenshot({ path: path.join(OUT, '07_fullpage.png'), fullPage: true });
 
-  const mctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  const mctx = await browser.newContext(Object.assign({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, proxyOpt));
   const mp = await mctx.newPage();
   mp.on('pageerror', e => errors.push('[mobile pageerror] ' + e.message));
-  await mp.goto(BASE, { waitUntil: 'networkidle', timeout: 60000 });
-  await mp.waitForFunction(() => window.AeroPanoDemo && window.AeroPanoDemo.getState().hasTexture, null, { timeout: 45000 });
+  await mp.goto(BASE, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await mp.waitForFunction(() => window.AeroPanoDemo && window.AeroPanoDemo.getState().hasTexture, null, { timeout: 90000 });
   await mp.waitForTimeout(500);
   const overflow = await mp.evaluate(() => ({ sw: document.documentElement.scrollWidth, iw: window.innerWidth }));
   check('mobile layout has no horizontal overflow', overflow.sw <= overflow.iw + 2, overflow);
