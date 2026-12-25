@@ -9,6 +9,9 @@
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.10%2B-3776ab.svg)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-lightgrey.svg)
+![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-在线体验-38bdf8)
+
+> **🌐 [点这里在线体验 Demo（无需安装）](https://chenqicong528.github.io/dji-panorama-stitcher/)**：浏览器直接拖动环视 360° 球幕，「重影 / 色差修复」**球内左右分屏**对比、小行星投影、陀螺仪、GPano 局部全景视角约束，还可拖入自己的 2:1 全景图本地预览（纯前端 WebGL，不上传任何图片）。
 
 完全**本地运行、离线可用**，无需上传照片到云端。无需购买或打开 PTGUI，把大疆无人机拍摄的 720° 球面全景**原始多帧 JPG** 拖进来，一键拼成标准 **2:1 等距柱状全景 + GPano（Photo Sphere）元数据**，并在内置的 **WebGL 720° 球幕查看器**里像 DJI Fly 一样拖动环视、小行星浏览与保存画面。
 
@@ -49,7 +52,7 @@
 | **跨平台源码包（所有系统）** | [AeroPano-1.0.0-source.zip](https://github.com/chenqicong528/dji-panorama-stitcher/releases/latest/download/AeroPano-1.0.0-source.zip) / [tar.gz](https://github.com/chenqicong528/dji-panorama-stitcher/releases/latest/download/AeroPano-1.0.0-source.tar.gz) | 见下方「快速开始（源码运行）」 |
 | **SHA-256 校验清单** | [SHA256SUMS.txt](https://github.com/chenqicong528/dji-panorama-stitcher/releases/latest/download/SHA256SUMS.txt) | `Get-FileHash`（Win）或 `shasum -a 256`（mac/Linux） |
 
-- **macOS / Linux 原生包**由 GitHub Actions 在真实 `macos-15`（arm64）、`macos-15-intel`（x86_64）、`ubuntu-latest`、`windows-latest` 跑器上自动打包并上传到 Release（见「跨平台打包与自动发布」）。Windows、Linux、macOS Intel 三个包独立流水线约 4 分钟内到齐；Apple Silicon（`macos-15` arm64）因 GitHub 官方 arm64 公共池常有容量排队，拆成独立异步任务，抢到 runner 后自动补传并合并 `SHA256SUMS.txt`。
+- **macOS / Linux 原生包**由 GitHub Actions 在真实 `macos-15`（arm64）、`macos-15-intel`（x86_64）、`ubuntu-latest`、`windows-latest` 跑器上自动打包并上传到 Release（见「跨平台打包与自动发布」）。Windows、Linux、macOS Intel 三个包独立流水线约 4 分钟内到齐；Apple Silicon（`macos-15` arm64）拆成独立异步任务，抢到 GitHub arm64 runner 后自动补传并合并 `SHA256SUMS.txt`（当前 `v1.0.0` 四平台原生包均已全部发布到位）。
 - **M 系列 Mac 在 arm64 包尚未补齐时的立即可用方案**：① 直接用下方源码包运行 `bash setup.sh`（原生 arm64 Python 运行，1 分钟装好，功能与 GPU 之外的便携包一致）；② 下载上面的 `macos-x86_64` Intel 包，在开启 Rosetta 2 的 macOS 上可直接运行（`softwareupdate --install-rosetta --agree-to-license`），首次打开如遇拦截执行 `xattr -cr 解压目录`。
 - 预编译便携包默认使用 **CPU 计算**（功能完整）。要开启 **NVIDIA CUDA GPU 加速**请用源码方式安装对应 CuPy 包（见 GPU 加速一节）。
 
@@ -197,6 +200,15 @@ python packaging/build_package.py --version 1.0.0
 ### GitHub Actions 自动构建 4 路原生包并上传到 Releases
 仓库自带 `.github/workflows/build-release.yml`：
 - **正式发版**：`git tag v1.0.0 && git push origin v1.0.0` → 自动在 `windows-latest`、`macos-15-intel (x86_64)`、`ubuntu-latest` 并行打包上传，同时 `macos-15 (arm64)` 独立并行打包（规避 GitHub arm64 池拥堵拖累其他包发布），成功后自动追加到同一 Release 并合并校验表；也支持 Actions 页面 `Run workflow` 手动触发指定版本号上传到对应 `v<version>` Release；
+
+### 在线演示站（GitHub Pages）
+- 演示站源码位于仓库 [`site/`](https://github.com/chenqicong528/dji-panorama-stitcher/tree/main/site)（零第三方 CDN、零外部依赖、纯静态 HTML/CSS/JS + 手写 WebGL 查看器，同样通过零注释检查）。
+- 发布到 `gh-pages` 分支根目录（已开启 `.nojekyll`）：
+  ```bash
+  python scripts/publish_pages.py            # 正常 git push 发布
+  python scripts/publish_pages.py --via-api --enable   # 在 github.com git 端口受限的网络下改用 GitHub REST API 推送并自动开通 Pages
+  ```
+- 本地测试演示站：`python -m http.server 8910 --directory site`，然后浏览器打开 `http://127.0.0.1:8910/`；回归测试脚本 `tests/_ui/pages_test.cjs`（Playwright 自动验证球体渲染、拖拽缩放、小行星、分屏拖动、GPano 局部视角约束、截图下载与手机端排版）。
 - **手动试打包**：GitHub 网页 **Actions → build-packages → Run workflow** 填版本号 → 运行完成后在该次运行页面底部 **Artifacts** 下载各系统压缩包。
 
 逐步操作说明见 **[打包与自动发布教程第 8–9 节](docs/INSTALL_AND_PACKAGING.md#8-开发者本机打包教程pyinstaller)**。

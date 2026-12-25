@@ -13,13 +13,19 @@ from strip_web_comments import strip_css_comments, strip_html_comments, strip_js
 
 
 def main() -> int:
-    static = ROOT / "app" / "static"
+    roots = [ROOT / "app" / "static", ROOT / "site"]
     bad = 0
-    for p in sorted(static.rglob("*")):
+    paths = []
+    for base in roots:
+        if base.exists():
+            paths.extend(sorted(base.rglob("*")))
+    for p in paths:
         if not p.is_file():
             continue
-        s = p.read_text(encoding="utf-8")
         ext = p.suffix.lower()
+        if ext not in (".html", ".htm", ".svg", ".css", ".js"):
+            continue
+        s = p.read_text(encoding="utf-8")
         if ext in (".html", ".htm", ".svg"):
             if "<!--" in s or strip_html_comments(s) != s:
                 print(f"FAIL comment found in {p.name}")

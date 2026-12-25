@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>AeroPano 在线体验 · 大疆 720 全景拼接与 DJI Fly 式球幕环视</title>
+  <meta name="description" content="像 PTGUI 一样合并大疆 720 全景原始帧，像 DJI Fly 一样拖动环视球体全景。在线 WebGL 球幕体验、重影与色差修复前后球内分屏对比、CC0 实景全景、GPano XMP 与局部全景视角约束，支持 Windows / macOS / Linux 一键下载。">
+  <meta name="theme-color" content="#070b14">
+  <link rel="canonical" href="https://chenqicong528.github.io/dji-panorama-stitcher/">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AeroPano · 大疆 720 全景拼接与球幕环视在线体验">
+  <meta property="og:description" content="在线拖动环视 360° 球幕，左右分屏体验去重影与色差消除效果，可拖入自己的全景图本地预览。">
+  <meta property="og:url" content="https://chenqicong528.github.io/dji-panorama-stitcher/">
+  <meta property="og:image" content="https://chenqicong528.github.io/dji-panorama-stitcher/assets/og-cover.jpg">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header class="topnav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="#top" aria-label="AeroPano 首页">
+        <span class="brand-dot"></span>
+        <span>AeroPano</span>
+        <span class="brand-sub">大疆 720 全景工坊</span>
+      </a>
+      <nav class="nav-links" aria-label="页面导航">
+        <a href="#experience">在线体验</a>
+        <a href="#metrics">实测效果</a>
+        <a href="#pipeline">技术原理</a>
+        <a href="#download">下载安装</a>
+        <a href="#faq">常见问题</a>
+      </nav>
+      <a class="btn btn-gh" href="https://github.com/chenqicong528/dji-panorama-stitcher" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.59.24 2.76.12 3.05.73.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.26 5.67.41.35.77 1.05.77 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <div class="badges">
+            <span class="pill pill-cyan">开源 MIT</span>
+            <span class="pill pill-emerald">NVIDIA CUDA 加速</span>
+            <span class="pill pill-muted">素材 CC0 / 合成 · 零私人照片</span>
+          </div>
+          <h1>像 <span class="hl">PTGUI</span> 一样合并，<br>像 <span class="hl">DJI Fly</span> 一样拖动环视</h1>
+          <p class="lead">读取大疆全景原始 JPG 的 XMP 云台姿态，经 SIFT 特征匹配、IRLS 光束法平差、局部对比度接缝归属与双频段融合、天顶补全，输出标准 2:1 GPano 等距柱状全景。下面直接拖动体验球幕效果与修复前后对比。</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#experience">立即拖动体验 360°</a>
+            <a class="btn btn-outline" href="https://github.com/chenqicong528/dji-panorama-stitcher/releases/latest" target="_blank" rel="noopener">下载本地完整版</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <div class="hero-card-title">这里可以直接体验</div>
+          <ul class="hero-checks">
+            <li><strong>球内左右分屏</strong>：同一视角左半边旧版、右半边新版，拖动分隔线比较</li>
+            <li><strong>去重影</strong>：近楼窗户视差错位，旧多帧平均 vs 默认接缝单帧归属</li>
+            <li><strong>去色差</strong>：曝光抖动色块 PSNR 26.08 → 43.10 dB 的直观对比</li>
+            <li><strong>球幕玩法</strong>：小行星投影、陀螺仪、自动旋转、GPano 局部全景视角约束</li>
+            <li><strong>拖入你自己的图</strong>：本地浏览器解码，绝不上传服务器</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="section exp-section">
+      <div class="wrap">
+        <div class="exp-layout">
+          <aside class="exp-side" aria-label="场景列表">
+            <div class="side-label">选择体验场景</div>
+            <button class="scene-card active" type="button" data-scene="valley">
+              <img src="./assets/thumb-valley.jpg" alt="CC0 山野全景缩略图" loading="lazy">
+              <div class="scene-info">
+                <div class="scene-name">山野环视 <span class="tag tag-cyan">360° 实景</span></div>
+                <div class="scene-sub">Poly Haven CC0 · 小行星 · 自由环视</div>
+              </div>
+            </button>
+            <button class="scene-card" type="button" data-scene="deghost">
+              <img src="./assets/thumb-deghost.jpg" alt="近楼重影对比缩略图" loading="lazy">
+              <div class="scene-info">
+                <div class="scene-name">去重影对比 <span class="tag tag-emerald">A/B</span></div>
+                <div class="scene-sub">旧多帧平均 vs 默认接缝融合</div>
+              </div>
+            </button>
+            <button class="scene-card" type="button" data-scene="color">
+              <img src="./assets/thumb-color.jpg" alt="色差色块对比缩略图" loading="lazy">
+              <div class="scene-info">
+                <div class="scene-name">色差消除对比 <span class="tag tag-emerald">A/B</span></div>
+                <div class="scene-sub">不补偿色块 vs 曝光均衡接缝</div>
+              </div>
+            </button>
+
+            <div id="scene-desc-box" class="scene-desc-box">
+              <div id="scene-desc-title" class="scene-desc-title"></div>
+              <div id="scene-desc-body" class="scene-desc-body"></div>
+            </div>
+
+            <div id="dropzone" class="dropzone">
+              <input type="file" id="file-input" accept="image/jpeg,image/png,image/webp" hidden>
+              <div class="dz-icon">＋</div>
+              <div class="dz-title">拖入你的 2:1 全景照片</div>
+              <div class="dz-sub">或 <button type="button" id="btn-pick-file" class="link-btn">点击选择本地文件</button><br>支持读取 GPano / XMP 局部全景约束<br>纯浏览器本地渲染，不上传任何数据</div>
+            </div>
+          </aside>
+
+          <div class="stage-col">
+            <div id="stage" class="stage">
+              <canvas id="pano-canvas" aria-label="360 度球幕全景画布"></canvas>
+
+              <div id="v-loading" class="v-loading">
+                <div class="spinner"></div>
+                <div id="v-loading-text">正在加载全景贴图…</div>
+                <div class="load-track"><div id="v-load-fill"></div></div>
+              </div>
+
+              <div class="hud-top">
+                <div class="hud-left">
+                  <div class="hud-title-row">
+                    <span id="hud-title">山野环视</span>
+                    <span id="hud-badge" class="hud-badge">360° · GPano</span>
+                  </div>
+                  <div id="hud-sub" class="hud-sub">拖动画面即可环视</div>
+                </div>
+                <div class="compass-box" aria-label="罗盘方向">
+                  <div class="compass-line"><span id="compass-dir">北</span> <strong id="compass-deg">0°</strong></div>
+                  <div class="compass-track"><div id="compass-fill"></div></div>
+                </div>
+                <div class="hud-right">
+                  <button type="button" id="btn-info" class="icon-btn" title="场景与视角参数" aria-label="场景与视角参数">i</button>
+                  <button type="button" id="btn-fullscreen" class="icon-btn" title="全屏（F 键）" aria-label="全屏">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <div id="split-line" class="split-line" hidden>
+                <div id="split-handle" class="split-handle" role="slider" aria-label="拖动分屏对比线" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50" tabindex="0">
+                  <span>◀</span><span>▶</span>
+                </div>
+              </div>
+              <div id="tag-left" class="split-tag tag-left" hidden></div>
+              <div id="tag-right" class="split-tag tag-right" hidden></div>
+
+              <div id="info-panel" class="info-panel" hidden>
+                <div class="info-head">
+                  <span>实时视角与参数</span>
+                  <button type="button" id="btn-close-info" class="info-close" aria-label="关闭信息面板">×</button>
+                </div>
+                <dl id="info-list"></dl>
+              </div>
+
+              <div class="hud-bottom">
+                <div id="ab-controls" class="dock-row ab-row" hidden>
+                  <div class="seg-group" role="group" aria-label="A/B 版本切换">
+                    <button type="button" class="seg-btn" data-mode="b">新版修复</button>
+                    <button type="button" class="seg-btn active" data-mode="split">分屏对比</button>
+                    <button type="button" class="seg-btn" data-mode="a">旧版原片</button>
+                  </div>
+                  <label class="split-slider-wrap" for="split-range">
+                    <span>分屏线</span>
+                    <input type="range" id="split-range" min="5" max="95" step="1" value="50">
+                  </label>
+                </div>
+                <div class="dock-row">
+                  <button type="button" id="btn-auto" class="dock-btn">自动旋转</button>
+                  <button type="button" id="btn-planet" class="dock-btn">小行星</button>
+                  <button type="button" id="btn-gyro" class="dock-btn">陀螺仪</button>
+                  <div class="zoom-group">
+                    <button type="button" id="btn-zoom-out" class="dock-btn sq" title="拉远（- 键）">−</button>
+                    <button type="button" id="btn-zoom-in" class="dock-btn sq" title="拉近（+ 键）">＋</button>
+                  </div>
+                  <button type="button" id="btn-reset" class="dock-btn">重置视角</button>
+                  <button type="button" id="btn-shot" class="dock-btn">保存截图</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="stage-foot">
+              <div class="hints">
+                <span>鼠标 / 手指拖动环视</span>
+                <span>滚轮 / 双指缩放</span>
+                <span>双击复位</span>
+                <span><kbd>B</kbd> 切换新旧</span>
+                <span><kbd>空格</kbd> 自动旋转</span>
+                <span><kbd>F</kbd> 全屏</span>
+              </div>
+              <div class="live-readout" id="live-readout">航向 0° · 俯仰 0° · FOV 78°</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="metrics" class="section">
+      <div class="wrap">
+        <h2 class="sec-title">实测数据：去色差与去重影都经得起放大看</h2>
+        <p class="sec-sub">以下数字由本仓库真实拼接引擎在 CC0 / 纯合成测试集上跑出，完整消融与多轮基准见仓库文档。</p>
+        <div class="stat-grid">
+          <div class="stat-card">
+            <div class="stat-num">26.08 → 43.10 <small>dB</small></div>
+            <div class="stat-label">晴空 25 帧曝光抖动 PSNR</div>
+            <div class="stat-sub">exposure=none 26.08 dB → 默认接缝引擎 43.10 dB（+17.02 dB）</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">9.75 → 1.11</div>
+            <div class="stat-label">平均像素误差 MAE 降低 88.6%</div>
+            <div class="stat-sub">全图 MAE 由 9.75 降到 1.11，天空深浅色块接缝消除</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">+34.2%</div>
+            <div class="stat-label">近楼视差区锐度提升</div>
+            <div class="stat-sub">热点窗格裁切 Laplacian 方差 7611 → 10216（smooth → seam）</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num">18.5 <small>s</small></div>
+            <div class="stat-label">GTX 1650 6K 热启动拼接</div>
+            <div class="stat-sub">同代码 CPU 需 62.38 s；显存不足自动回退 CPU</div>
+          </div>
+        </div>
+
+        <div class="fig-grid">
+          <figure class="fig-card">
+            <a href="./assets/effect_color_cc0.jpg" target="_blank" rel="noopener">
+              <img src="./assets/effect_color_cc0.jpg" alt="曝光色差消除前后与真值对比" loading="lazy">
+            </a>
+            <figcaption>色差对比：上为不做曝光补偿，中为本引擎默认接缝双频段融合，下为地面真值（CC0 晴空 25 帧，点击看原图）。也可回到上方「色差消除对比」在球幕里分屏体验。</figcaption>
+          </figure>
+          <figure class="fig-card">
+            <a href="./assets/effect_deghost_cc0.jpg" target="_blank" rel="noopener">
+              <img src="./assets/effect_deghost_cc0.jpg" alt="重影消除前后与真值对比" loading="lazy">
+            </a>
+            <figcaption>去重影对比：上为多帧平滑平均窗格拖影，中为局部对比度接缝归属后单帧清晰窗格，下为纯合成建筑 + CC0 天空真值（点击看原图）。</figcaption>
+          </figure>
+        </div>
+        <div class="more-links">
+          <a href="https://github.com/chenqicong528/dji-panorama-stitcher/blob/main/docs/BENCHMARKS.md" target="_blank" rel="noopener">查看完整基准测试报告 →</a>
+          <a href="https://github.com/chenqicong528/dji-panorama-stitcher/blob/main/docs/INSTALL_AND_PACKAGING.md" target="_blank" rel="noopener">跨平台安装与打包教程 →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="pipeline" class="section section-alt">
+      <div class="wrap">
+        <h2 class="sec-title">从无人机原始帧到可环视 720 球幕</h2>
+        <p class="sec-sub">不用手动在 PTGUI 里点控制点：拖入 SD 卡里的一个 PANORAMA 子文件夹即可自动出片。</p>
+        <div class="pipe-grid">
+          <div class="pipe-card">
+            <div class="pipe-num">01</div>
+            <h3>读取 XMP 云台姿态</h3>
+            <p>解析大疆 JPG 内嵌 drone-dji XMP 的俯仰、横滚、偏航与焦距，剔除无云台信息的非全景照片，支持 25 / 26 / 33 / 35 帧多环布局与局部全景。</p>
+          </div>
+          <div class="pipe-card">
+            <div class="pipe-num">02</div>
+            <h3>SIFT 匹配与光束法平差</h3>
+            <p>在初始姿态引导下做 SIFT + 比率检验匹配，再用 k1+k2 畸变与 IRLS 鲁棒核做联合光束法平差，消除机械云台角度误差与镜头畸变引起的错位。</p>
+          </div>
+          <div class="pipe-card">
+            <div class="pipe-num">03</div>
+            <h3>接缝归属与双频段融合</h3>
+            <p>按局部纹理对比度挑选干净清晰的单帧归属，5×5 标签中值清理尖刺孤岛；细节层窄权重去重影、低频底色宽羽化摊匀镜头雾霭与色偏，可选多频段金字塔。</p>
+          </div>
+          <div class="pipe-card">
+            <div class="pipe-num">04</div>
+            <h3>天顶补全与 2:1 GPano 输出</h3>
+            <p>Jacobi 扩散填补覆盖孔洞，写入标准 GPano / XMP 元数据（含初始朝向与局部裁切范围），一键打开 DJI Fly 式 WebGL 球幕查看器或作品库管理。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="section">
+      <div class="wrap">
+        <h2 class="sec-title">下载安装到你的电脑合并自己的航拍全景</h2>
+        <p class="sec-sub">网页端用于在线体验查看器与效果；批量合并大疆原始 JPG 请在本地运行（免安装便携包、源码、Docker 任选）。</p>
+        <div class="dl-grid">
+          <div class="dl-card">
+            <div class="dl-os">Windows 10 / 11 x64</div>
+            <div class="dl-desc">解压即用，无需安装 Python，双击 <code>AeroPano.exe</code> 或启动脚本自动开浏览器。</div>
+            <a class="btn btn-primary dl-btn" href="https://github.com/chenqicong528/dji-panorama-stitcher/releases/latest/download/AeroPano-1.0.0-windows-x64.zip">下载 windows-x64.zip</a>
+          </div>
+          <div class="dl-card">
+            <div class="dl-os">macOS Apple Silicon</div>
+            <div class="dl-desc">M 系列芯片原生包。解压后执行 <code>./start.sh</code> 或右键 <code>start.command</code> 打开（首次拦截处理见 FAQ）。</div>
+            <a class="btn btn-outline dl-btn" href="https://github.com/chenqicong528/dji-panorama-stitcher/releases/latest/download/AeroPano-1.0.0-macos-arm64.tar.gz">下载 macos-arm64.tar.gz</a>
+          </div>
+          <div class="dl-card">
+            <div class="dl-os">macOS Intel x64</div>
+            <div class="dl-desc">Intel Mac 原生运行；M 系列 Mac 安装 Rosetta 2 后同样可运行。终端执行 <code>./start.sh</code> 或双击 <code>start.command</code>。</div>
+            <a class="btn btn-outline dl-btn" href="https://github.com/chenqicong528/dji-panorama-stitcher/releases/latest/download/AeroPano-1.0.0-macos-x86_64.tar.gz">下载 macos-x86_64.tar.gz</a>
+          </div>
+          <div class="dl-card">
+            <div class="dl-os">Linux x86_64</div>
+            <div class="dl-desc">解压后执行 <code>chmod +x AeroPano start.sh &amp;&amp; ./start.sh</code>。也支持 Docker 一键部署。</div>
+            <a class="btn btn-outline dl-btn" href="https://github.com/chenqicong528/dji-panorama-stitcher/releases/latest/download/AeroPano-1.0.0-linux-x64.tar.gz">下载 linux-x64.tar.gz</a>
+          </div>
+        </div>
+        <div class="source-box">
+          <div class="source-head">
+            <div>
+              <div class="source-title">跨平台源码包（全系统通用，支持 NVIDIA CUDA GPU 加速）</div>
+              <div class="source-sub">下载 <a href="https://github.com/chenqicong528/dji-panorama-stitcher/releases/latest/download/AeroPano-1.0.0-source.zip">source.zip</a> · <a href="https://github.com/chenqicong528/dji-panorama-stitcher/releases/latest/download/AeroPano-1.0.0-source.tar.gz">source.tar.gz</a> · <a href="https://github.com/chenqicong528/dji-panorama-stitcher/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt 校验</a> · <a href="https://github.com/chenqicong528/dji-panorama-stitcher" target="_blank" rel="noopener">GitHub 仓库</a></div>
+            </div>
+            <button type="button" id="btn-copy-setup" class="btn btn-small">复制运行命令</button>
+          </div>
+          <pre><code id="setup-cmd">python -m pip install -r requirements.txt
+python run.py</code></pre>
+          <div class="source-tip">macOS / Linux 也可直接执行 <code>bash setup.sh</code> 自动创建虚拟环境并启动；开启 NVIDIA GPU 加速见 <a href="https://github.com/chenqicong528/dji-panorama-stitcher/blob/main/docs/INSTALL_AND_PACKAGING.md" target="_blank" rel="noopener">安装与打包教程</a>。</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section section-alt">
+      <div class="wrap narrow">
+        <h2 class="sec-title">常见问题</h2>
+        <details class="faq-item" open>
+          <summary>这个网页能直接把我 SD 卡里 26 张原始 JPG 拼成全景吗？</summary>
+          <p>不能。SIFT 匹配、光束法平差与全分辨率球面融合依赖 Python + OpenCV / CUDA 环境。这个 GitHub Pages 是纯静态站点，专门用来在线体验球幕查看器、局部全景视角约束和重影/色差修复效果。要拼自己的原片，点上方「下载安装」获取对应系统便携包（Windows 解压即用）或源码包，一两分钟即可在本机跑起来。</p>
+        </details>
+        <details class="faq-item">
+          <summary>我在这里拖入自己的全景图，会被上传到你们服务器吗？</summary>
+          <p>不会。文件只通过浏览器本地 File/Blob 读取直接送进本机 GPU 的 WebGL 纹理，没有任何上传请求，断网状态下依然可以看。</p>
+        </details>
+        <details class="faq-item">
+          <summary>拖入什么格式的图片效果最好？支持非 2:1 的局部全景吗？</summary>
+          <p>支持 JPG / PNG / WebP。标准 2:1 等距柱状图（如本软件或大疆合成的全景成品）会直接变成完整 360°×180° 球体；带 GPano 或 drone-dji XMP 的局部裁切全景会自动读取裁切宽高、左上角坐标与 PoseHeading，像 DJI Fly 一样限制在可拍摄角度范围内环视，越界处显示深色背景。</p>
+        </details>
+        <details class="faq-item">
+          <summary>为什么演示素材里没有大疆实拍的楼群照片？</summary>
+          <p>为了保护作者个人隐私，公开仓库和 Pages 不包含任何私人航拍照片。实景全景来自 Poly Haven 的 CC0 授权素材（Kloofendal 与晴空 HDRI 转 sRGB），视差楼群为代码纯合成建筑叠加 CC0 天空，所有 A/B 对比都是真实引擎在相同输入帧下不同融合模式的输出。</p>
+        </details>
+        <details class="faq-item">
+          <summary>macOS 首次打开提示「无法验证开发者」怎么办？</summary>
+          <p>便携包未购买苹果开发者签名。解压后在终端对解压目录执行 <code>xattr -cr /路径/到/解压目录</code> 去除隔离属性，或在「系统设置 → 隐私与安全性」里点「仍要打开」。也可以在 Release 页面查看教程做本地自签名。</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap foot-inner">
+      <div>AeroPano · 开源许可 MIT · 像 PTGUI 一样合并，像 DJI Fly 一样环视</div>
+      <div class="foot-links">
+        <a href="https://github.com/chenqicong528/dji-panorama-stitcher" target="_blank" rel="noopener">GitHub 仓库</a>
+        <a href="https://github.com/chenqicong528/dji-panorama-stitcher/releases" target="_blank" rel="noopener">Releases 下载</a>
+        <a href="https://github.com/chenqicong528/dji-panorama-stitcher/issues" target="_blank" rel="noopener">问题反馈</a>
+        <a href="https://polyhaven.com" target="_blank" rel="noopener">Poly Haven CC0</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./viewer.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
