@@ -15,3 +15,5 @@ tests/_ui/*.png
 tests/_ui/*.jpg
 .DS_Store
 Thumbs.db
+
+*.miora
