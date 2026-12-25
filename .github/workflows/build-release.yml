@@ -91,7 +91,8 @@ jobs:
       - name: Build source archives and combined SHA256SUMS
         shell: bash
         run: |
-          python packaging/build_package.py --version "${GITHUB_REF#refs/tags/}" --source-only
+          VER="${GITHUB_REF#refs/tags/}"; VER="${VER#v}"
+          python packaging/build_package.py --version "$VER" --source-only
           cd release
           sha256sum AeroPano-*.zip AeroPano-*.tar.gz > SHA256SUMS.txt
 
