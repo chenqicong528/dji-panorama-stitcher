@@ -1,0 +1,118 @@
+{
+ "alignment": {
+  "100_0630": "refine_poses k1+k2 IRLS"
+ },
+ "sets": {
+  "100_0640": [
+   {
+    "ev_med_stops": 0.7249,
+    "ev_p90_stops": 2.2214,
+    "chroma_med_pct": 13.1,
+    "chroma_p90_pct": 41.68,
+    "cfg": "none_gain1"
+   },
+   {
+    "ev_med_stops": 0.3458,
+    "ev_p90_stops": 1.5561,
+    "chroma_med_pct": 13.01,
+    "chroma_p90_pct": 41.19,
+    "cfg": "exif_only"
+   },
+   {
+    "ev_med_stops": 0.2255,
+    "ev_p90_stops": 1.2052,
+    "chroma_med_pct": 12.89,
+    "chroma_p90_pct": 40.93,
+    "cfg": "scalar_irls_linear"
+   },
+   {
+    "ev_med_stops": 0.167,
+    "ev_p90_stops": 1.0423,
+    "chroma_med_pct": 12.87,
+    "chroma_p90_pct": 40.85,
+    "cfg": "smooth_P0_old"
+   },
+   {
+    "ev_med_stops": 0.1591,
+    "ev_p90_stops": 1.0215,
+    "chroma_med_pct": 12.87,
+    "chroma_p90_pct": 40.84,
+    "cfg": "smooth_P3_final"
+   }
+  ],
+  "100_0639": [
+   {
+    "ev_med_stops": 0.6433,
+    "ev_p90_stops": 2.0144,
+    "chroma_med_pct": 12.68,
+    "chroma_p90_pct": 45.01,
+    "cfg": "none_gain1"
+   },
+   {
+    "ev_med_stops": 0.3264,
+    "ev_p90_stops": 1.2655,
+    "chroma_med_pct": 12.6,
+    "chroma_p90_pct": 44.26,
+    "cfg": "exif_only"
+   },
+   {
+    "ev_med_stops": 0.192,
+    "ev_p90_stops": 1.1155,
+    "chroma_med_pct": 12.57,
+    "chroma_p90_pct": 43.91,
+    "cfg": "scalar_irls_linear"
+   },
+   {
+    "ev_med_stops": 0.1639,
+    "ev_p90_stops": 1.0622,
+    "chroma_med_pct": 12.53,
+    "chroma_p90_pct": 43.57,
+    "cfg": "smooth_P0_old"
+   },
+   {
+    "ev_med_stops": 0.1611,
+    "ev_p90_stops": 1.0592,
+    "chroma_med_pct": 12.52,
+    "chroma_p90_pct": 43.55,
+    "cfg": "smooth_P3_final"
+   }
+  ],
+  "100_0630": [
+   {
+    "ev_med_stops": 0.4721,
+    "ev_p90_stops": 1.9521,
+    "chroma_med_pct": 9.08,
+    "chroma_p90_pct": 24.17,
+    "cfg": "none_gain1"
+   },
+   {
+    "ev_med_stops": 0.3201,
+    "ev_p90_stops": 0.9709,
+    "chroma_med_pct": 9.22,
+    "chroma_p90_pct": 22.17,
+    "cfg": "exif_only"
+   },
+   {
+    "ev_med_stops": 0.2605,
+    "ev_p90_stops": 0.9313,
+    "chroma_med_pct": 9.36,
+    "chroma_p90_pct": 23.44,
+    "cfg": "scalar_irls_linear"
+   },
+   {
+    "ev_med_stops": 0.2367,
+    "ev_p90_stops": 0.8541,
+    "chroma_med_pct": 9.33,
+    "chroma_p90_pct": 23.19,
+    "cfg": "smooth_P0_old"
+   },
+   {
+    "ev_med_stops": 0.2337,
+    "ev_p90_stops": 0.8467,
+    "chroma_med_pct": 9.32,
+    "chroma_p90_pct": 23.16,
+    "cfg": "smooth_P3_final"
+   }
+  ]
+ }
+}

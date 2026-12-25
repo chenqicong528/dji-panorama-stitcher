@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+build/
+dist/
+release/
+data/
+docs_private/
+.workbuddy/
+.venv/
+venv/
+tests/_data/
+tests/_ui/*.png
+tests/_ui/*.jpg
+.DS_Store
+Thumbs.db

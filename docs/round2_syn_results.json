@@ -1,0 +1,294 @@
+{
+ "room": [
+  {
+   "psnr_db": 31.28,
+   "ssim": 0.9307,
+   "mae": 3.86,
+   "mse": 48.4,
+   "shift_dx": 0.93,
+   "shift_dy": 0.15,
+   "shift_response": 0.956,
+   "mean_out_rgb": [
+    53.6,
+    51.4,
+    46.1
+   ],
+   "mean_ref_rgb": [
+    52.8,
+    50.4,
+    45.5
+   ],
+   "valid_fraction": 0.728,
+   "cfg": "P0_current_1.5_3_05_07",
+   "wall_s": 15.0,
+   "pipe_s": 14.13,
+   "rms_after": 0.42
+  },
+  {
+   "psnr_db": 31.31,
+   "ssim": 0.9307,
+   "mae": 3.85,
+   "mse": 48.15,
+   "shift_dx": 0.93,
+   "shift_dy": 0.14,
+   "shift_response": 0.958,
+   "mean_out_rgb": [
+    53.6,
+    51.4,
+    46.1
+   ],
+   "mean_ref_rgb": [
+    52.8,
+    50.4,
+    45.5
+   ],
+   "valid_fraction": 0.728,
+   "cfg": "P1_wide_1.5_4_08_08",
+   "wall_s": 15.12,
+   "pipe_s": 14.21,
+   "rms_after": 0.42
+  },
+  {
+   "psnr_db": 31.27,
+   "ssim": 0.9305,
+   "mae": 3.86,
+   "mse": 48.51,
+   "shift_dx": 0.93,
+   "shift_dy": 0.16,
+   "shift_response": 0.958,
+   "mean_out_rgb": [
+    53.6,
+    51.4,
+    46.1
+   ],
+   "mean_ref_rgb": [
+    52.8,
+    50.4,
+    45.5
+   ],
+   "valid_fraction": 0.728,
+   "cfg": "P2_mid_1.2_4_065_08",
+   "wall_s": 14.93,
+   "pipe_s": 14.06,
+   "rms_after": 0.42
+  },
+  {
+   "psnr_db": 31.26,
+   "ssim": 0.9304,
+   "mae": 3.86,
+   "mse": 48.63,
+   "shift_dx": 0.93,
+   "shift_dy": 0.14,
+   "shift_response": 0.957,
+   "mean_out_rgb": [
+    53.6,
+    51.4,
+    46.1
+   ],
+   "mean_ref_rgb": [
+    52.8,
+    50.4,
+    45.5
+   ],
+   "valid_fraction": 0.728,
+   "cfg": "P3_tight_1.2_4_05_085",
+   "wall_s": 14.52,
+   "pipe_s": 13.69,
+   "rms_after": 0.43
+  },
+  {
+   "psnr_db": 31.28,
+   "ssim": 0.9305,
+   "mae": 3.85,
+   "mse": 48.47,
+   "shift_dx": 0.93,
+   "shift_dy": 0.16,
+   "shift_response": 0.958,
+   "mean_out_rgb": [
+    53.6,
+    51.4,
+    46.1
+   ],
+   "mean_ref_rgb": [
+    52.8,
+    50.4,
+    45.5
+   ],
+   "valid_fraction": 0.728,
+   "cfg": "P4_scalar_only_linear",
+   "wall_s": 12.79,
+   "pipe_s": 11.9,
+   "rms_after": 0.41
+  },
+  {
+   "psnr_db": 31.28,
+   "ssim": 0.9307,
+   "mae": 3.85,
+   "mse": 48.38,
+   "shift_dx": 0.94,
+   "shift_dy": 0.16,
+   "shift_response": 0.958,
+   "mean_out_rgb": [
+    53.6,
+    51.4,
+    46.1
+   ],
+   "mean_ref_rgb": [
+    52.8,
+    50.4,
+    45.5
+   ],
+   "valid_fraction": 0.728,
+   "cfg": "P5_gentle_1.2_4_09_065",
+   "wall_s": 14.98,
+   "pipe_s": 14.09,
+   "rms_after": 0.41
+  }
+ ],
+ "sky": [
+  {
+   "psnr_db": 43.36,
+   "ssim": 0.9951,
+   "mae": 1.06,
+   "mse": 3.0,
+   "shift_dx": -0.09,
+   "shift_dy": 0.09,
+   "shift_response": 0.98,
+   "mean_out_rgb": [
+    105.6,
+    117.2,
+    145.0
+   ],
+   "mean_ref_rgb": [
+    105.7,
+    117.2,
+    144.9
+   ],
+   "valid_fraction": 0.733,
+   "cfg": "P0_current_1.5_3_05_07",
+   "wall_s": 10.88,
+   "pipe_s": 9.8,
+   "rms_after": 0.6
+  },
+  {
+   "psnr_db": 43.29,
+   "ssim": 0.9951,
+   "mae": 1.07,
+   "mse": 3.05,
+   "shift_dx": -0.09,
+   "shift_dy": 0.1,
+   "shift_response": 0.981,
+   "mean_out_rgb": [
+    105.7,
+    117.2,
+    145.1
+   ],
+   "mean_ref_rgb": [
+    105.7,
+    117.2,
+    144.9
+   ],
+   "valid_fraction": 0.733,
+   "cfg": "P1_wide_1.5_4_08_08",
+   "wall_s": 11.29,
+   "pipe_s": 10.21,
+   "rms_after": 0.61
+  },
+  {
+   "psnr_db": 43.31,
+   "ssim": 0.9951,
+   "mae": 1.07,
+   "mse": 3.03,
+   "shift_dx": -0.06,
+   "shift_dy": 0.11,
+   "shift_response": 0.981,
+   "mean_out_rgb": [
+    105.7,
+    117.2,
+    145.1
+   ],
+   "mean_ref_rgb": [
+    105.7,
+    117.2,
+    144.9
+   ],
+   "valid_fraction": 0.733,
+   "cfg": "P2_mid_1.2_4_065_08",
+   "wall_s": 11.49,
+   "pipe_s": 10.31,
+   "rms_after": 0.58
+  },
+  {
+   "psnr_db": 43.39,
+   "ssim": 0.9951,
+   "mae": 1.06,
+   "mse": 2.98,
+   "shift_dx": -0.08,
+   "shift_dy": 0.08,
+   "shift_response": 0.982,
+   "mean_out_rgb": [
+    105.6,
+    117.2,
+    145.1
+   ],
+   "mean_ref_rgb": [
+    105.7,
+    117.2,
+    144.9
+   ],
+   "valid_fraction": 0.733,
+   "cfg": "P3_tight_1.2_4_05_085",
+   "wall_s": 11.15,
+   "pipe_s": 9.96,
+   "rms_after": 0.61
+  },
+  {
+   "psnr_db": 43.27,
+   "ssim": 0.995,
+   "mae": 1.07,
+   "mse": 3.06,
+   "shift_dx": -0.1,
+   "shift_dy": 0.1,
+   "shift_response": 0.981,
+   "mean_out_rgb": [
+    105.6,
+    117.1,
+    145.0
+   ],
+   "mean_ref_rgb": [
+    105.7,
+    117.2,
+    144.9
+   ],
+   "valid_fraction": 0.733,
+   "cfg": "P4_scalar_only_linear",
+   "wall_s": 9.34,
+   "pipe_s": 8.2,
+   "rms_after": 0.61
+  },
+  {
+   "psnr_db": 43.41,
+   "ssim": 0.9952,
+   "mae": 1.06,
+   "mse": 2.96,
+   "shift_dx": -0.08,
+   "shift_dy": 0.05,
+   "shift_response": 0.982,
+   "mean_out_rgb": [
+    105.7,
+    117.2,
+    145.1
+   ],
+   "mean_ref_rgb": [
+    105.7,
+    117.2,
+    144.9
+   ],
+   "valid_fraction": 0.733,
+   "cfg": "P5_gentle_1.2_4_09_065",
+   "wall_s": 11.69,
+   "pipe_s": 10.47,
+   "rms_after": 0.6
+  }
+ ]
+}

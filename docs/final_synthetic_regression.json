@@ -1,0 +1,587 @@
+{
+ "room25_jit0.5_exp0.15": [
+  {
+   "width": 2048,
+   "height": 1024,
+   "kind": "sphere",
+   "blend": "smooth",
+   "exposure": "none",
+   "pipe_s": 12.97,
+   "wall_s": 12.97,
+   "peak_mb": 1043.1,
+   "rms_before": 13.21,
+   "rms_after": 0.41,
+   "med_after": 0.17,
+   "k1": 0.0001,
+   "k2": -0.0001,
+   "seam_kind": null,
+   "gains_minmax": null,
+   "sky_med": 0.976,
+   "sky_p95": 7.381,
+   "bldg_lapVar": 1087.2,
+   "horizon_lapVar": 3175.7,
+   "mean_rgb": [
+    50.3,
+    47.5,
+    40.8
+   ],
+   "psnr_db": 29.74,
+   "ssim": 0.9268,
+   "mae": 5.31,
+   "mse": 69.1,
+   "shift_dx": 0.93,
+   "shift_dy": 0.17,
+   "shift_response": 0.95,
+   "mean_out_rgb": [
+    54.4,
+    52.1,
+    46.8
+   ],
+   "mean_ref_rgb": [
+    52.8,
+    50.5,
+    45.6
+   ],
+   "valid_fraction": 0.727,
+   "set": "room25_jit0.5_exp0.15",
+   "cfg": "no_comp_smooth"
+  },
+  {
+   "width": 2048,
+   "height": 1024,
+   "kind": "sphere",
+   "blend": "smooth",
+   "exposure": "auto",
+   "pipe_s": 14.11,
+   "wall_s": 14.11,
+   "peak_mb": 1001.1,
+   "rms_before": 13.21,
+   "rms_after": 0.43,
+   "med_after": 0.17,
+   "k1": 0.0003,
+   "k2": -0.0004,
+   "seam_kind": null,
+   "gains_minmax": [
+    0.697,
+    1.658
+   ],
+   "sky_med": 0.987,
+   "sky_p95": 7.437,
+   "bldg_lapVar": 1013.9,
+   "horizon_lapVar": 3107.9,
+   "mean_rgb": [
+    49.8,
+    47.0,
+    40.3
+   ],
+   "psnr_db": 31.29,
+   "ssim": 0.9305,
+   "mae": 3.86,
+   "mse": 48.32,
+   "shift_dx": 0.93,
+   "shift_dy": 0.14,
+   "shift_response": 0.958,
+   "mean_out_rgb": [
+    53.6,
+    51.4,
+    46.1
+   ],
+   "mean_ref_rgb": [
+    52.8,
+    50.4,
+    45.5
+   ],
+   "valid_fraction": 0.728,
+   "set": "room25_jit0.5_exp0.15",
+   "cfg": "P0_prev_smooth"
+  },
+  {
+   "width": 2048,
+   "height": 1024,
+   "kind": "sphere",
+   "blend": "smooth",
+   "exposure": "auto",
+   "pipe_s": 14.08,
+   "wall_s": 14.08,
+   "peak_mb": 1007.2,
+   "rms_before": 13.21,
+   "rms_after": 0.41,
+   "med_after": 0.17,
+   "k1": 0.0002,
+   "k2": -0.0003,
+   "seam_kind": null,
+   "gains_minmax": [
+    0.696,
+    1.657
+   ],
+   "sky_med": 0.991,
+   "sky_p95": 7.441,
+   "bldg_lapVar": 1011.0,
+   "horizon_lapVar": 3111.4,
+   "mean_rgb": [
+    49.8,
+    47.0,
+    40.3
+   ],
+   "psnr_db": 31.26,
+   "ssim": 0.9304,
+   "mae": 3.86,
+   "mse": 48.62,
+   "shift_dx": 0.94,
+   "shift_dy": 0.16,
+   "shift_response": 0.958,
+   "mean_out_rgb": [
+    53.6,
+    51.4,
+    46.1
+   ],
+   "mean_ref_rgb": [
+    52.8,
+    50.4,
+    45.5
+   ],
+   "valid_fraction": 0.728,
+   "set": "room25_jit0.5_exp0.15",
+   "cfg": "final_default_2048"
+  },
+  {
+   "width": 6144,
+   "height": 3072,
+   "kind": "sphere",
+   "blend": "smooth",
+   "exposure": "auto",
+   "pipe_s": 34.55,
+   "wall_s": 34.55,
+   "peak_mb": 1312.3,
+   "rms_before": 13.2,
+   "rms_after": 0.43,
+   "med_after": 0.17,
+   "k1": 0.0,
+   "k2": 0.0002,
+   "seam_kind": null,
+   "gains_minmax": [
+    0.697,
+    1.658
+   ],
+   "sky_med": 0.478,
+   "sky_p95": 4.896,
+   "bldg_lapVar": 152.8,
+   "horizon_lapVar": 325.2,
+   "mean_rgb": [
+    49.9,
+    47.3,
+    40.8
+   ],
+   "psnr_db": 30.63,
+   "ssim": 0.9318,
+   "mae": 4.19,
+   "mse": 56.22,
+   "shift_dx": 2.85,
+   "shift_dy": 1.52,
+   "shift_response": 0.619,
+   "mean_out_rgb": [
+    53.7,
+    51.4,
+    46.2
+   ],
+   "mean_ref_rgb": [
+    52.8,
+    50.5,
+    45.5
+   ],
+   "valid_fraction": 0.727,
+   "set": "room25_jit0.5_exp0.15",
+   "cfg": "final_default_auto"
+  }
+ ],
+ "sky25_jit0.4_exp0.12": [
+  {
+   "width": 2048,
+   "height": 1024,
+   "kind": "sphere",
+   "blend": "smooth",
+   "exposure": "none",
+   "pipe_s": 8.76,
+   "wall_s": 8.76,
+   "peak_mb": 979.8,
+   "rms_before": 13.37,
+   "rms_after": 0.61,
+   "med_after": 0.25,
+   "k1": 0.0005,
+   "k2": -0.001,
+   "seam_kind": null,
+   "gains_minmax": null,
+   "sky_med": 2.094,
+   "sky_p95": 18.163,
+   "bldg_lapVar": 12.8,
+   "horizon_lapVar": 279.7,
+   "mean_rgb": [
+    108.3,
+    121.6,
+    152.8
+   ],
+   "psnr_db": 27.87,
+   "ssim": 0.9917,
+   "mae": 7.38,
+   "mse": 106.25,
+   "shift_dx": -0.06,
+   "shift_dy": 0.13,
+   "shift_response": 0.971,
+   "mean_out_rgb": [
+    105.7,
+    117.2,
+    145.2
+   ],
+   "mean_ref_rgb": [
+    105.7,
+    117.2,
+    144.9
+   ],
+   "valid_fraction": 0.733,
+   "set": "sky25_jit0.4_exp0.12",
+   "cfg": "no_comp_smooth"
+  },
+  {
+   "width": 2048,
+   "height": 1024,
+   "kind": "sphere",
+   "blend": "smooth",
+   "exposure": "auto",
+   "pipe_s": 10.83,
+   "wall_s": 10.83,
+   "peak_mb": 927.6,
+   "rms_before": 13.37,
+   "rms_after": 0.62,
+   "med_after": 0.25,
+   "k1": 0.0009,
+   "k2": -0.0014,
+   "seam_kind": null,
+   "gains_minmax": [
+    0.684,
+    2.009
+   ],
+   "sky_med": 2.028,
+   "sky_p95": 17.697,
+   "bldg_lapVar": 12.1,
+   "horizon_lapVar": 281.4,
+   "mean_rgb": [
+    107.9,
+    121.2,
+    152.3
+   ],
+   "psnr_db": 43.32,
+   "ssim": 0.9951,
+   "mae": 1.06,
+   "mse": 3.03,
+   "shift_dx": -0.08,
+   "shift_dy": 0.1,
+   "shift_response": 0.982,
+   "mean_out_rgb": [
+    105.6,
+    117.2,
+    145.0
+   ],
+   "mean_ref_rgb": [
+    105.7,
+    117.2,
+    144.9
+   ],
+   "valid_fraction": 0.733,
+   "set": "sky25_jit0.4_exp0.12",
+   "cfg": "P0_prev_smooth"
+  },
+  {
+   "width": 2048,
+   "height": 1024,
+   "kind": "sphere",
+   "blend": "smooth",
+   "exposure": "auto",
+   "pipe_s": 10.85,
+   "wall_s": 10.85,
+   "peak_mb": 944.5,
+   "rms_before": 13.37,
+   "rms_after": 0.59,
+   "med_after": 0.25,
+   "k1": 0.0006,
+   "k2": -0.001,
+   "seam_kind": null,
+   "gains_minmax": [
+    0.684,
+    2.009
+   ],
+   "sky_med": 2.026,
+   "sky_p95": 17.645,
+   "bldg_lapVar": 12.1,
+   "horizon_lapVar": 281.9,
+   "mean_rgb": [
+    107.9,
+    121.2,
+    152.3
+   ],
+   "psnr_db": 43.29,
+   "ssim": 0.9951,
+   "mae": 1.07,
+   "mse": 3.05,
+   "shift_dx": -0.06,
+   "shift_dy": 0.12,
+   "shift_response": 0.981,
+   "mean_out_rgb": [
+    105.6,
+    117.2,
+    145.1
+   ],
+   "mean_ref_rgb": [
+    105.7,
+    117.2,
+    144.9
+   ],
+   "valid_fraction": 0.733,
+   "set": "sky25_jit0.4_exp0.12",
+   "cfg": "final_default_2048"
+  },
+  {
+   "width": 6144,
+   "height": 3072,
+   "kind": "sphere",
+   "blend": "smooth",
+   "exposure": "auto",
+   "pipe_s": 35.84,
+   "wall_s": 35.84,
+   "peak_mb": 1310.3,
+   "rms_before": 13.37,
+   "rms_after": 0.58,
+   "med_after": 0.24,
+   "k1": 0.0007,
+   "k2": -0.0012,
+   "seam_kind": null,
+   "gains_minmax": [
+    0.684,
+    2.008
+   ],
+   "sky_med": 0.679,
+   "sky_p95": 7.481,
+   "bldg_lapVar": 9.0,
+   "horizon_lapVar": 59.9,
+   "mean_rgb": [
+    109.0,
+    121.8,
+    152.0
+   ],
+   "psnr_db": 43.34,
+   "ssim": 0.9955,
+   "mae": 1.07,
+   "mse": 3.01,
+   "shift_dx": -0.29,
+   "shift_dy": 0.31,
+   "shift_response": 0.987,
+   "mean_out_rgb": [
+    105.6,
+    117.2,
+    145.0
+   ],
+   "mean_ref_rgb": [
+    105.7,
+    117.2,
+    144.9
+   ],
+   "valid_fraction": 0.733,
+   "set": "sky25_jit0.4_exp0.12",
+   "cfg": "final_default_auto"
+  }
+ ],
+ "room25_jit1.2_exp0.05": [
+  {
+   "width": 2048,
+   "height": 1024,
+   "kind": "sphere",
+   "blend": "smooth",
+   "exposure": "none",
+   "pipe_s": 12.45,
+   "wall_s": 12.45,
+   "peak_mb": 961.1,
+   "rms_before": 29.57,
+   "rms_after": 0.39,
+   "med_after": 0.17,
+   "k1": 0.0004,
+   "k2": -0.0005,
+   "seam_kind": null,
+   "gains_minmax": null,
+   "sky_med": 1.024,
+   "sky_p95": 7.356,
+   "bldg_lapVar": 961.1,
+   "horizon_lapVar": 2996.0,
+   "mean_rgb": [
+    48.3,
+    45.6,
+    39.2
+   ],
+   "psnr_db": 29.4,
+   "ssim": 0.9021,
+   "mae": 4.85,
+   "mse": 74.71,
+   "shift_dx": -1.22,
+   "shift_dy": 0.27,
+   "shift_response": 0.967,
+   "mean_out_rgb": [
+    52.0,
+    49.8,
+    44.7
+   ],
+   "mean_ref_rgb": [
+    52.7,
+    50.5,
+    45.5
+   ],
+   "valid_fraction": 0.727,
+   "set": "room25_jit1.2_exp0.05",
+   "cfg": "no_comp_smooth"
+  },
+  {
+   "width": 2048,
+   "height": 1024,
+   "kind": "sphere",
+   "blend": "smooth",
+   "exposure": "auto",
+   "pipe_s": 13.56,
+   "wall_s": 13.56,
+   "peak_mb": 1054.3,
+   "rms_before": 29.54,
+   "rms_after": 0.38,
+   "med_after": 0.17,
+   "k1": 0.0003,
+   "k2": -0.0003,
+   "seam_kind": null,
+   "gains_minmax": [
+    0.847,
+    1.156
+   ],
+   "sky_med": 0.993,
+   "sky_p95": 7.229,
+   "bldg_lapVar": 958.5,
+   "horizon_lapVar": 2968.3,
+   "mean_rgb": [
+    48.5,
+    45.8,
+    39.4
+   ],
+   "psnr_db": 29.71,
+   "ssim": 0.9027,
+   "mae": 4.46,
+   "mse": 69.45,
+   "shift_dx": -1.21,
+   "shift_dy": 0.28,
+   "shift_response": 0.97,
+   "mean_out_rgb": [
+    52.3,
+    50.1,
+    45.0
+   ],
+   "mean_ref_rgb": [
+    52.7,
+    50.5,
+    45.5
+   ],
+   "valid_fraction": 0.727,
+   "set": "room25_jit1.2_exp0.05",
+   "cfg": "P0_prev_smooth"
+  },
+  {
+   "width": 2048,
+   "height": 1024,
+   "kind": "sphere",
+   "blend": "smooth",
+   "exposure": "auto",
+   "pipe_s": 13.8,
+   "wall_s": 13.8,
+   "peak_mb": 1058.3,
+   "rms_before": 29.56,
+   "rms_after": 0.38,
+   "med_after": 0.17,
+   "k1": 0.0001,
+   "k2": 0.0,
+   "seam_kind": null,
+   "gains_minmax": [
+    0.846,
+    1.157
+   ],
+   "sky_med": 0.99,
+   "sky_p95": 7.25,
+   "bldg_lapVar": 961.0,
+   "horizon_lapVar": 2970.7,
+   "mean_rgb": [
+    48.5,
+    45.8,
+    39.4
+   ],
+   "psnr_db": 29.72,
+   "ssim": 0.9028,
+   "mae": 4.46,
+   "mse": 69.41,
+   "shift_dx": -1.21,
+   "shift_dy": 0.28,
+   "shift_response": 0.971,
+   "mean_out_rgb": [
+    52.3,
+    50.1,
+    45.0
+   ],
+   "mean_ref_rgb": [
+    52.7,
+    50.5,
+    45.5
+   ],
+   "valid_fraction": 0.727,
+   "set": "room25_jit1.2_exp0.05",
+   "cfg": "final_default_2048"
+  },
+  {
+   "width": 6144,
+   "height": 3072,
+   "kind": "sphere",
+   "blend": "smooth",
+   "exposure": "auto",
+   "pipe_s": 34.4,
+   "wall_s": 34.4,
+   "peak_mb": 1315.8,
+   "rms_before": 29.45,
+   "rms_after": 0.38,
+   "med_after": 0.17,
+   "k1": 0.0001,
+   "k2": 0.0001,
+   "seam_kind": null,
+   "gains_minmax": [
+    0.846,
+    1.156
+   ],
+   "sky_med": 0.477,
+   "sky_p95": 4.743,
+   "bldg_lapVar": 147.2,
+   "horizon_lapVar": 314.6,
+   "mean_rgb": [
+    48.4,
+    45.8,
+    39.6
+   ],
+   "psnr_db": 29.24,
+   "ssim": 0.9175,
+   "mae": 4.77,
+   "mse": 77.51,
+   "shift_dx": -3.95,
+   "shift_dy": 2.51,
+   "shift_response": 0.495,
+   "mean_out_rgb": [
+    52.3,
+    50.1,
+    45.0
+   ],
+   "mean_ref_rgb": [
+    52.8,
+    50.5,
+    45.5
+   ],
+   "valid_fraction": 0.727,
+   "set": "room25_jit1.2_exp0.05",
+   "cfg": "final_default_auto"
+  }
+ ]
+}

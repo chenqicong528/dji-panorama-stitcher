@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AeroPano · 720 全景工坊</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-logo" viewBox="0 0 48 48">
+    <circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="2.2"/>
+    <ellipse cx="24" cy="24" rx="9" ry="20" fill="none" stroke="currentColor" stroke-width="2.2"/>
+    <path d="M4 24h40M8 13.5h32M8 34.5h32" fill="none" stroke="currentColor" stroke-width="2.2"/>
+  </symbol>
+  <symbol id="i-stitch" viewBox="0 0 24 24"><path d="M4 15a8 8 0 0 1 16 0v2a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-2Z"/><path d="M4 13.5h7.2v3.2H4M20 13.5h-7.2v3.2H20M12 4v6M9.5 7.5 12 10l2.5-2.5"/></symbol>
+  <symbol id="i-library" viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="8" rx="2"/><rect x="13" y="4" width="8" height="8" rx="2"/><rect x="3" y="14" width="8" height="6" rx="2"/><rect x="13" y="14" width="8" height="6" rx="2"/></symbol>
+  <symbol id="i-guide" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21V5.5Z"/><path d="M4 18.5A2.5 2.5 0 0 1 6.5 16H20M8 7.5h8M8 11h5"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="m4 17 5-5 4 4 3-3 4 4"/></symbol>
+  <symbol id="i-path" viewBox="0 0 24 24"><path d="M4 6h6l2 2h8v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Z"/><path d="M12 11v5M9.5 13.5 12 11l2.5 2.5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.9 5.4L19 10l-5.1 1.6L12 17l-1.9-5.4L5 10l5.1-1.6L12 3Z"/><path d="M19 16.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="9.5" rx="2.2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5 8 12l7 7"/></symbol>
+  <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3L4 9.2"/><path d="M4 4.5v4.7h4.7"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4.5h-4.5"/><circle cx="12" cy="12" r="2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-planet" viewBox="0 0 24 24"><circle cx="12" cy="14" r="5.5"/><ellipse cx="12" cy="14" rx="10" ry="3.2" transform="rotate(-18 12 14)"/><path d="M8 5.5c1.2-1 2.6-1.4 4-1.4"/></symbol>
+  <symbol id="i-gyro" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M3.5 9a6 6 0 0 1 2-3M3.5 15a6 6 0 0 0 2 3M20.5 9a6 6 0 0 0-2-3M20.5 15a6 6 0 0 1-2 3"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.8l1.4-2h4.6l1.4 2h1.8A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5v-8Z"/><circle cx="12" cy="12.5" r="3.4"/></symbol>
+  <symbol id="i-fullscreen" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.2"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.8 12a1.8 1.8 0 0 0 1.8 1.7h5.8a1.8 1.8 0 0 0 1.8-1.7l.8-12M10 11v6M14 11v6"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l10.5-10.5a2.1 2.1 0 0 0-3-3L5 17v3Z"/><path d="m13.5 7.5 3 3"/></symbol>
+  <symbol id="i-folder-open" viewBox="0 0 24 24"><path d="M3 8V6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h6.5A1.5 1.5 0 0 1 19 9v1"/><path d="M4.5 10h16.2l-2 8.2a1.5 1.5 0 0 1-1.45 1.1H5.4A1.5 1.5 0 0 1 4 18V10Z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11 12 15.5 16.5 11"/><path d="M4 19.5h16"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4 3 19.5h18L12 4Z"/><path d="M12 10v4.5M12 17.2v.2"/></symbol>
+  <symbol id="i-pano" viewBox="0 0 24 24"><path d="M3 7.5c3-1.2 6-1.8 9-1.8s6 .6 9 1.8v9c-3 1.2-6 1.8-9 1.8s-6-.6-9-1.8v-9Z"/><path d="M8 6v12M16 6v12"/></symbol>
+</svg>
+
+<div id="app">
+
+  <aside class="sidebar">
+    <a class="brand" href="#/stitch" aria-label="AeroPano">
+      <span class="brand-mark"><svg><use href="#i-logo"/></svg></span>
+      <span class="brand-text"><strong>AeroPano</strong><small>720 全景工坊</small></span>
+    </a>
+    <nav class="nav" aria-label="主导航">
+      <a class="nav-item" data-nav="stitch" href="#/stitch"><svg><use href="#i-stitch"/></svg><span>拼接全景</span></a>
+      <a class="nav-item" data-nav="library" href="#/library"><svg><use href="#i-library"/></svg><span>作品库</span><em class="nav-count" id="nav-count">0</em></a>
+      <a class="nav-item" data-nav="guide" href="#/guide"><svg><use href="#i-guide"/></svg><span>使用说明</span></a>
+    </nav>
+
+    <div class="side-job" id="side-job" hidden>
+      <a href="#/stitch" class="side-job-inner">
+        <div class="side-job-top"><span class="pulse-dot"></span><span id="side-job-stage">正在拼接</span><strong id="side-job-pct">0%</strong></div>
+        <div class="side-bar"><i id="side-job-bar"></i></div>
+        <small id="side-job-msg">…</small>
+      </a>
+    </div>
+
+    <div class="side-foot">
+      <div class="side-engine">
+        <span class="dot"></span>
+        <div><strong>本地拼接引擎</strong><small id="engine-info">就绪 · 照片不会离开本机</small></div>
+      </div>
+      <div class="side-credit">Inspired by DJIPanoBuilder &amp; PanoStitchPy</div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <section class="view" id="view-stitch">
+      <header class="page-head">
+        <div class="eyebrow"><span class="eyebrow-line"></span>DJI 720 PANORAMA STUDIO</div>
+        <h1>把大疆全景原始帧，<span class="grad-text">拼成一张 720 球幕</span></h1>
+        <p class="lede">读取 XMP 云台姿态，经 SIFT 光束法平差、多频段融合与天顶补全，输出标准 2:1 等距柱状全景——像 PTGUI 一样合并，像 DJI Fly 一样拖动环视。</p>
+      </header>
+
+      <div class="stitch-grid">
+        <div class="col-left">
+          <section class="card" id="source-card">
+            <div class="card-head">
+              <h2><span class="num">1</span>选择全景素材</h2>
+              <span class="hint">本地读取 · 无需上传云端</span>
+            </div>
+
+            <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="拖入或选择全景照片">
+              <div class="dz-glow"></div>
+              <div class="dz-icon"><svg><use href="#i-upload"/></svg></div>
+              <div class="dz-title">把大疆全景照片文件夹拖到这里</div>
+              <div class="dz-sub">支持 <code>PANO_0001.JPG …</code> 原始帧（球面 360°、180°、广角）</div>
+              <div class="dz-actions">
+                <button class="btn btn-primary" id="btn-pick-photos" type="button"><svg><use href="#i-image"/></svg>选择照片</button>
+                <button class="btn" id="btn-pick-folder" type="button"><svg><use href="#i-folder"/></svg>选择文件夹</button>
+              </div>
+              <div class="dz-or">也可以直接粘贴本机路径</div>
+            </div>
+
+            <div class="path-row">
+              <svg><use href="#i-path"/></svg>
+              <input id="path-input" type="text" placeholder="例如 D:\DCIM\PANORAMA\001_0174  或  D:\DCIM\PANORAMA" spellcheck="false" autocomplete="off">
+              <button class="btn btn-soft" id="btn-read-path" type="button">读取路径</button>
+            </div>
+
+            <div class="source-result" id="source-result" hidden>
+              <div class="source-bar">
+                <div class="source-chips" id="source-chips"></div>
+                <button class="icon-btn" id="btn-clear-source" title="清除素材"><svg><use href="#i-x"/></svg></button>
+              </div>
+              <ul class="source-notes" id="source-notes"></ul>
+              <div class="frames-grid" id="frames-grid"></div>
+
+              <div class="equirect-box" id="equirect-box" hidden>
+                <div class="equirect-thumb"><img id="equirect-img" alt="已合成全景预览"></div>
+                <div class="equirect-info">
+                  <strong>这是一张已经合成好的 720 全景图</strong>
+                  <p>无需再次拼接，导入作品库即可用球幕查看器拖动环视。</p>
+                  <button class="btn btn-primary" id="btn-import-equirect" type="button"><svg><use href="#i-eye"/></svg>导入并立即查看</button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="card mini-cards">
+            <a class="mini-card" href="#/library" id="mini-import-link">
+              <span class="mini-icon"><svg><use href="#i-pano"/></svg></span>
+              <div><strong>只有 DJI Fly 导出的成品 720 图？</strong><small>2:1 全景 JPG 可直接在作品库导入查看，无需拼接。</small></div>
+              <svg class="mini-arrow"><use href="#i-arrow"/></svg>
+            </a>
+            <div class="mini-card static">
+              <span class="mini-icon"><svg><use href="#i-folder"/></svg></span>
+              <div><strong>原始帧在哪里？</strong><small>SD 卡 <code>DCIM\PANORAMA\001_xxxx\</code>，或机内 <code>PANORAMA</code> 文件夹里的多张 JPG。</small></div>
+            </div>
+          </section>
+        </div>
+
+        <div class="col-right">
+          <section class="card" id="options-card">
+            <div class="card-head">
+              <h2><span class="num">2</span>拼接设置</h2>
+              <span class="hint" id="width-hint">自动 · 2:1 等距柱状</span>
+            </div>
+
+            <div class="opt-block">
+              <div class="opt-label">输出宽度</div>
+              <div class="seg" id="seg-width" role="radiogroup" aria-label="输出宽度">
+                <button type="button" data-width="auto" class="active">自动</button>
+                <button type="button" data-width="4096">4K</button>
+                <button type="button" data-width="6144">6K</button>
+                <button type="button" data-width="8192">8K</button>
+                <button type="button" data-width="12288">12K</button>
+                <button type="button" data-width="16384">16K</button>
+              </div>
+              <div class="opt-desc" id="width-desc">自动按 6144 px 输出（6144×3072）；8K 及以上需要更多内存与时间。</div>
+            </div>
+
+            <div class="opt-switch">
+              <div><strong>特征精修对齐</strong><small>SIFT + 光束法平差，修正云台角度误差</small></div>
+              <button type="button" class="switch on" data-opt="refine" role="switch" aria-checked="true"></button>
+            </div>
+            <div class="opt-switch">
+              <div><strong>自动曝光均衡</strong><small>按重叠区域平衡各帧亮度，消除拼接痕</small></div>
+              <button type="button" class="switch on" data-opt="exposure" role="switch" aria-checked="true"></button>
+            </div>
+            <div class="opt-switch">
+              <div><strong>接缝去重影与色彩均衡（推荐）</strong><small>最优接缝自动绕开楼体，单帧归属去重影，配合线性光增益场消除色块</small></div>
+              <button type="button" class="switch on" data-opt="blend" role="switch" aria-checked="true"></button>
+            </div>
+            <div class="opt-switch">
+              <div><strong>补全天顶 / 空洞</strong><small>对未拍摄区域做平滑天空扩散填充</small></div>
+              <button type="button" class="switch on" data-opt="fill" role="switch" aria-checked="true"></button>
+            </div>
+
+            <details class="adv">
+              <summary><span>高级选项</span><svg><use href="#i-chevron"/></svg></summary>
+              <div class="adv-body">
+                <div class="opt-inline" style="border-top:none;padding-top:0;margin-bottom:6px">
+                  <label for="sel-blend-mode">融合算法</label>
+                  <select id="sel-blend-mode">
+                    <option value="seam" selected>智能接缝去重影 · 推荐（无色块不重影）</option>
+                    <option value="multiband">接缝多频段金字塔 · 过渡层次丰富</option>
+                    <option value="smooth">多帧平滑平均 · 易重影（旧默认）</option>
+                    <option value="linear">快速加权融合（仅单帧增益）</option>
+                  </select>
+                </div>
+                <div class="opt-inline">
+                  <label for="sel-quality">JPEG 质量</label>
+                  <select id="sel-quality">
+                    <option value="98">98 · 极致</option>
+                    <option value="95" selected>95 · 推荐</option>
+                    <option value="90">90 · 较小体积</option>
+                  </select>
+                </div>
+              </div>
+            </details>
+
+            <button class="btn btn-launch" id="btn-start" type="button" disabled>
+              <svg><use href="#i-spark"/></svg><span id="btn-start-text">开始合并全景</span>
+            </button>
+            <div class="launch-note" id="gpu-status-note"><svg><use href="#i-spark"/></svg><span id="gpu-status-text">正在检测 GPU 加速设备…</span></div>
+            <div class="launch-note"><svg><use href="#i-lock"/></svg>所有计算都在本机完成，照片不会上传到任何服务器</div>
+          </section>
+
+          <section class="card" id="progress-card" hidden>
+            <div class="card-head">
+              <h2><span class="num">3</span>拼接进度</h2>
+              <span class="elapsed" id="job-elapsed">0.0s</span>
+            </div>
+            <ol class="job-steps" id="job-steps"></ol>
+            <div class="bar"><i id="job-bar"></i></div>
+            <div class="job-row"><span id="job-msg">准备中…</span><strong id="job-pct">0%</strong></div>
+            <div class="job-logs" id="job-logs"></div>
+            <div class="job-alert" id="job-alert" hidden></div>
+            <div class="job-running" id="job-running-actions">
+              <button class="btn btn-ghost" id="btn-cancel" type="button">取消任务</button>
+            </div>
+            <div class="job-end" id="job-end" hidden>
+              <button class="btn btn-ghost" id="btn-dismiss" type="button">继续拼接</button>
+            </div>
+            <div class="job-result" id="job-result" hidden>
+              <div class="result-top">
+                <div class="result-thumb"><img id="result-thumb-img" alt="全景结果"></div>
+                <div class="result-stats" id="result-stats"></div>
+              </div>
+              <div class="result-actions">
+                <button class="btn btn-primary" id="btn-open-result" type="button"><svg><use href="#i-eye"/></svg>在球幕中查看</button>
+                <button class="btn" id="btn-reveal-result" type="button"><svg><use href="#i-folder-open"/></svg>打开所在文件夹</button>
+                <button class="btn btn-ghost" id="btn-new-job" type="button">继续拼接</button>
+              </div>
+            </div>
+          </section>
+
+          <section class="card tips-card" id="idle-tips">
+            <div class="tips-title"><svg><use href="#i-cpu"/></svg>拼接流水线</div>
+            <ol class="tips-list">
+              <li><b>读取</b>每帧 XMP 中的 <code>GimbalYaw / Pitch / Roll</code> 与 EXIF 焦距</li>
+              <li><b>对齐</b>SIFT 特征匹配 + 旋转光束法平差，残差通常收敛到 1 px 内</li>
+              <li><b>融合</b>默认智能接缝去重影（图割接缝绕开楼体单帧归属）+ 线性光平滑增益场消除色差；接缝过渡极窄，不重影也无色块</li>
+              <li><b>成片</b>自动补全天顶，写出 2:1 JPEG + GPano 元数据</li>
+            </ol>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="view" id="view-library">
+      <header class="page-head with-actions">
+        <div>
+          <div class="eyebrow"><span class="eyebrow-line"></span>COLLECTION</div>
+          <h1>作品库<span class="count-pill" id="library-count">0</span></h1>
+          <p class="lede">拼接完成的 720 球幕与导入的全景图，点开即可像 DJI Fly 一样拖动环视。</p>
+        </div>
+        <div class="head-actions">
+          <button class="btn" id="btn-import-local-path" type="button"><svg><use href="#i-path"/></svg>本机路径导入</button>
+          <button class="btn btn-primary" id="btn-import-pano" type="button"><svg><use href="#i-plus"/></svg>导入 720 全景</button>
+        </div>
+      </header>
+
+      <div class="empty-card" id="library-empty" hidden>
+        <div class="empty-orb"><svg><use href="#i-logo"/></svg></div>
+        <h3>作品库还是空的</h3>
+        <p>把大疆全景原始帧交给拼接引擎，或者导入一张已经合成好的 2:1 全景图。</p>
+        <div class="empty-actions">
+          <button class="btn btn-primary" id="btn-empty-stitch" type="button"><svg><use href="#i-stitch"/></svg>去拼接第一张全景</button>
+          <button class="btn" id="btn-empty-import" type="button"><svg><use href="#i-plus"/></svg>导入已有 720 全景</button>
+        </div>
+      </div>
+
+      <div class="lib-grid" id="library-grid"></div>
+      <div class="lib-drop" id="lib-drop"><div><svg><use href="#i-upload"/></svg><strong>松开即可导入全景图</strong><small>支持 2:1 等距柱状 JPG / PNG / WebP</small></div></div>
+    </section>
+
+    <section class="view" id="view-guide">
+      <header class="page-head">
+        <div class="eyebrow"><span class="eyebrow-line"></span>HANDBOOK</div>
+        <h1>使用说明与<span class="grad-text">技术笔记</span></h1>
+        <p class="lede">从 SD 卡里的原始帧到可拖动环视的 720 球幕，通常只需要三步。</p>
+      </header>
+
+      <div class="guide-grid">
+        <section class="card guide-card span2">
+          <h2 class="g-title">三分钟上手</h2>
+          <div class="steps-row">
+            <div class="g-step"><span class="g-num">01</span><h3>找到全景原始帧</h3><p>把无人机 SD 卡里的 <code>DCIM\PANORAMA\001_xxxx\</code> 整个文件夹拖进“拼接全景”，或直接粘贴路径。文件夹里通常是 <code>PANO_0001.JPG …</code>（25 或 33 张）。</p></div>
+            <div class="g-step"><span class="g-num">02</span><h3>一键合并</h3><p>保持默认设置，点“开始合并全景”。引擎读取云台姿态、自动精修对齐、融合并补全天顶，输出 2:1 等距柱状 JPEG（带 GPano 元数据）。</p></div>
+            <div class="g-step"><span class="g-num">03</span><h3>拖动环视</h3><p>完成后自动进入球幕查看器：按住拖动 360° 环视，滚轮或双指缩放，还可切换小行星视角、自动旋转、陀螺仪与保存当前画面。</p></div>
+          </div>
+        </section>
+
+        <section class="card guide-card">
+          <h2 class="g-title">支持的素材</h2>
+          <ul class="g-list">
+            <li><b>360° 球面全景</b><span>大疆全景模式原始帧（球面 25 / 33 张，带 drone-dji 云台 XMP）→ 自动输出 2:1 球幕并补全天顶。</span></li>
+            <li><b>180° / 广角 / 竖拍</b><span>帧数不足 360° 时自动识别，并按有效覆盖范围裁切为局部全景，写入 GPano 裁切区域。</span></li>
+            <li><b>已合成的 720 全景</b><span>DJI Fly 导出或其它软件的 2:1 JPG / 带 GPano 图片，直接在“作品库 → 导入 720 全景”打开。</span></li>
+            <li><b>不支持的素材</b><span>普通相机照片、DNG 原始帧（本版仅处理 JPG）。缺少云台 XMP 时无法确定相机朝向，会给出提示。</span></li>
+          </ul>
+        </section>
+
+        <section class="card guide-card">
+          <h2 class="g-title">查看器操作</h2>
+          <table class="g-table">
+            <tr><td>环视</td><td>按住拖动（鼠标 / 单指触摸），带惯性</td></tr>
+            <tr><td>缩放</td><td>滚轮 / 双指捏合，视角 25°–105°</td></tr>
+            <tr><td>回正</td><td>双击画面，或右上角重置按钮</td></tr>
+            <tr><td>自动旋转</td><td>底部“自动旋转”；拖动时暂停，松手约 2 秒后自动恢复旋转</td></tr>
+            <tr><td>沉浸隐藏</td><td>鼠标约 3.5 秒不动且不在按钮上，界面自动淡出；一动鼠标立即回来</td></tr>
+            <tr><td>切换作品</td><td>查看器左右边缘的箭头按钮，在作品库的全景之间循环切换</td></tr>
+            <tr><td>小行星</td><td>底部“小行星”，拖动左右旋转、上下缩放</td></tr>
+            <tr><td>局部全景</td><td>180° / 水平等局部素材自动限制可环视角度范围并匹配初始视角，减少黑边</td></tr>
+            <tr><td>陀螺仪</td><td>手机浏览器点击“陀螺仪”，从当前视角平滑跟随（不跳变），支持横屏方向修正</td></tr>
+            <tr><td>加载进度</td><td>先快速显示预览图，后台带百分比加载高清原图并提示“高清已就绪”</td></tr>
+            <tr><td>保存画面</td><td>底部“保存画面”，按当前视角导出 3840px JPEG</td></tr>
+            <tr><td>键盘</td><td><code>← → ↑ ↓</code> 环视，<code>+ -</code> 缩放，<code>空格</code> 自动旋转，<code>PageUp/PageDown</code> 切换作品，<code>Esc</code> 返回</td></tr>
+          </table>
+        </section>
+
+        <section class="card guide-card span2">
+          <h2 class="g-title">拼接引擎做了什么</h2>
+          <div class="pipe-row">
+            <div class="pipe"><b>1 · 元数据</b><span>解析 XMP 云台 yaw / pitch / roll 与 EXIF 35mm 等效焦距，得到每帧的球面姿态与内参。</span></div>
+            <div class="pipe"><b>2 · 对齐</b><span>在重叠帧间提取 SIFT 特征、RANSAC 剔除误匹配，再做 IRLS 抗差光束法平差（同时估计旋转、共享焦距缩放与 k1+k2 二阶镜头畸变），把云台误差修到亚像素级。</span></div>
+            <div class="pipe"><b>3 · 投影</b><span>按等距柱状画布反投影每一帧（含 k1+k2 镜头畸变模型）；画布接缝放在主帧中心，避免 360° 接缝痕。</span></div>
+            <div class="pipe"><b>4 · 融合</b><span>先在线性光下拟合曝光与平滑增益场消除 1–2 档曝光差；开启 CUDA GPU 加速时球面投影、双线性采样、增益与色彩转换、权重模糊与融合、补洞扩散都在 GPU 上完成。默认融合采用局部对比度引导的单帧归属（自动绕开局部镜头雾霭/眩光重的区域与近处视差楼体），高频细节用窄接缝单帧去重影、低频亮度色调带宽过渡平滑消除色差，画面边框使用平滑边缘衰减避免硬切痕。也可在高级选项切换多频段、多帧平滑平均或快速加权。</span></div>
+            <div class="pipe"><b>5 · 补天</b><span>在未拍摄的天顶与偶发空洞区域，取最近真实边界像素做粗到细调和扩散补全，且只写入空洞像素、不覆盖周围真实天空，避免出现圆顶印子。</span></div>
+            <div class="pipe"><b>6 · 成片</b><span>写出 2:1 JPEG，注入 GPano（Photo Sphere）XMP 并复制首帧 GPS / 机型 EXIF，可被 Google Photos、Facebook、VR 播放器识别。</span></div>
+          </div>
+        </section>
+
+        <section class="card guide-card">
+          <h2 class="g-title">命令行</h2>
+          <pre class="code">python cli.py "D:\DCIM\PANORAMA\001_0174" -o out\pano.jpg
+python cli.py "D:\DCIM\PANORAMA\001_0174" -o out\pano.jpg ^
+  --width 8192 --blend seam --exposure auto
+python cli.py frames\ --no-refine --blend linear -o fast.jpg</pre>
+  <div class="g-note">命令行参数：<code>--width</code> 输出宽度；<code>--no-refine</code> 跳过特征精修；<code>--blend seam|multiband|smooth|linear</code> 选择融合方式（默认 seam 智能接缝去重影）；<code>--cpu</code> 强制不使用 GPU；<code>--exposure auto|none</code> 曝光与色彩均衡；<code>--no-fill</code> 不补天顶。</div>
+        </section>
+
+        <section class="card guide-card">
+          <h2 class="g-title">常见问题</h2>
+          <details class="faq"><summary>为什么天顶是“补”出来的？</summary><p>大疆球面全景的天顶附近通常没有拍摄像素。引擎取离天顶最近的真实天空像素作精确边界值，用粗到细调和扩散向外补齐渐变，并且只写入空洞像素、不覆盖周围真实天空；如果天顶位置有复杂建筑边缘则只能做到柔和近似。</p></details>
+          <details class="faq"><summary>为什么提示缺少云台姿态？</summary><p>只有大疆全景模式拍摄的原始 JPG 才带有 <code>drone-dji:GimbalYawDegree</code> 等 XMP 字段。普通照片或经过修图软件另存的图片会丢失这些字段。</p></details>
+          <details class="faq"><summary>哪一档输出宽度合适？</summary><p>25 张 4000×3000 的素材理论上可支持约 18K 宽度。日常推荐 6K（独立运行约 45 秒）或 8K；12K / 16K 需要更多内存与时间，建议关闭其它大型程序。</p></details>
+          <details class="faq"><summary>为什么旧版拼接会有深浅色块或半透明重影？</summary><p>深浅色块来自大疆各朝向自动曝光相差 1–2 档，单靠色温/亮度常数或在 sRGB 上乘增益无法抹平渐变；半透明重影则来自旧版「多帧平滑平均」把所有重叠帧按大权重混合——近处楼体视差、移动的烟雾/云/树叶和原图逆光眩光被叠在一起。新版默认「智能接缝去重影」保留线性光平滑增益场消除色块，同时按局部对比度优先选用更干净清晰的原片区域（自动避开镜头雾霭重的局部与视差错位物体），高频细节单帧去重影、低频底色宽带过渡消色差，非接缝区 100% 使用单帧。若原图本身带强烈光学反光点，局部对比度归属会尽量减少它的占比，无法完全消除原图物理眩光时也只保留单帧形态而不再向四周叠影扩散。</p></details>
+          <details class="faq"><summary>拼接中途可以离开页面吗？</summary><p>可以。任务在后台继续运行，侧边栏会显示进度；完成后作品自动出现在“作品库”。</p></details>
+          <details class="faq"><summary>如何批量处理很多组？</summary><p>使用命令行：<code>python cli.py &lt;文件夹&gt; -o out.jpg</code>，配合 Windows 批处理或计划任务即可批量运行。</p></details>
+        </section>
+
+        <section class="card guide-card span2 credits">
+          <h2 class="g-title">开源致谢</h2>
+          <p>拼接与查看器只借鉴以下开源项目的算法思路与接口经验，代码全部自行实现：</p>
+          <div class="credit-row">
+            <a class="credit" href="https://github.com/OpenStitching/stitching" target="_blank" rel="noreferrer"><strong>OpenStitching/stitching (Apache-2.0)</strong><span>float32 图割接缝与接缝回退链调用经验</span></a>
+            <a class="credit" href="https://github.com/ppwwyyxx/OpenPano" target="_blank" rel="noreferrer"><strong>OpenPano (MIT)</strong><span>角衰减权重与多频段金字塔思路</span></a>
+            <a class="credit" href="https://github.com/skibidius/DJIPanoBuilder" target="_blank" rel="noreferrer"><strong>DJIPanoBuilder (MIT)</strong><span>云台姿态球面投影与管线组织参考</span></a>
+            <a class="credit" href="https://github.com/Montago/PanoStitchPy" target="_blank" rel="noreferrer"><strong>PanoStitchPy (MIT)</strong><span>DJI 角度约定、SIFT + 光束法平差、局部裁切</span></a>
+            <a class="credit" href="https://github.com/mpetroff/pannellum" target="_blank" rel="noreferrer"><strong>Pannellum (MIT)</strong><span>局部全景视角范围限制与空闲恢复旋转</span></a>
+            <a class="credit" href="https://github.com/mistic100/Photo-Sphere-Viewer" target="_blank" rel="noreferrer"><strong>Photo Sphere Viewer (MIT)</strong><span>陀螺仪初始对齐、方向修正与平滑跟随</span></a>
+            <a class="credit" href="https://polyhaven.com/a/kloofendal_48d_partly_cloudy_puresky" target="_blank" rel="noreferrer"><strong>Poly Haven</strong><span>CC0 测试用全景天空素材</span></a>
+          </div>
+          <p class="g-note">AeroPano 自身代码以 MIT 许可发布。查看器为原生 WebGL 实现，无外部 CDN 依赖，可完全离线运行。</p>
+        </section>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="viewer" class="viewer" hidden aria-label="720 球幕查看器">
+  <canvas id="pano-canvas"></canvas>
+  <div class="v-vignette"></div>
+
+  <div class="v-loading" id="v-loading">
+    <div class="v-orb"><svg><use href="#i-logo"/></svg></div>
+    <div class="v-spinner"></div>
+    <span id="v-loading-text">正在加载 720 全景…</span>
+    <div class="v-load-bar"><i id="v-load-bar-fill"></i></div>
+    <span class="v-load-pct" id="v-load-pct">0%</span>
+  </div>
+
+  <header class="v-top">
+    <div class="v-left">
+      <button class="v-btn v-round" id="v-back" title="返回 (Esc)" type="button"><svg><use href="#i-back"/></svg></button>
+      <div class="v-title"><strong id="v-title">全景</strong><small id="v-sub">360° 球面</small></div>
+    </div>
+
+    <div class="v-compass" id="v-compass" aria-hidden="true">
+      <div class="v-compass-window"><div class="v-compass-strip" id="v-compass-strip"></div><i class="v-compass-pin"></i></div>
+      <div class="v-heading"><strong id="v-heading-deg">0°</strong><span id="v-heading-dir">北</span></div>
+    </div>
+
+    <div class="v-right">
+      <span class="v-hd-status" id="v-hd-status" hidden>高清加载中…</span>
+      <span class="v-badge" id="v-badge">360°</span>
+      <button class="v-btn v-round" id="v-reset" title="回到初始视角" type="button"><svg><use href="#i-reset"/></svg></button>
+    </div>
+  </header>
+
+  <button class="v-nav v-nav-left" id="v-prev" title="上一张作品（PageUp）" type="button" hidden><svg><use href="#i-back"/></svg></button>
+  <button class="v-nav v-nav-right" id="v-next" title="下一张作品（PageDown）" type="button" hidden><svg style="transform:rotate(180deg)"><use href="#i-back"/></svg></button>
+
+  <div class="v-hint" id="v-hint">拖动环视 · 滚轮 / 双指缩放 · 双击回正</div>
+
+  <aside class="v-info" id="v-info" hidden>
+    <div class="v-info-head"><strong>全景信息</strong><button class="v-btn v-round small" id="v-info-close" type="button"><svg><use href="#i-x"/></svg></button></div>
+    <dl id="v-info-list"></dl>
+  </aside>
+
+  <footer class="v-dock" id="v-dock">
+    <button class="dock-btn" id="v-auto" title="自动旋转（空格）" type="button"><svg><use href="#i-rotate"/></svg><span>自动旋转</span></button>
+    <button class="dock-btn" id="v-planet" title="小行星视角" type="button"><svg><use href="#i-planet"/></svg><span>小行星</span></button>
+    <button class="dock-btn" id="v-gyro" title="陀螺仪环视（手机）" type="button"><svg><use href="#i-gyro"/></svg><span>陀螺仪</span></button>
+    <span class="dock-sep"></span>
+    <button class="dock-btn" id="v-save" title="保存当前画面" type="button"><svg><use href="#i-camera"/></svg><span>保存画面</span></button>
+    <button class="dock-btn" id="v-fs" title="全屏" type="button"><svg><use href="#i-fullscreen"/></svg><span>全屏</span></button>
+    <button class="dock-btn" id="v-info-btn" title="全景信息" type="button"><svg><use href="#i-info"/></svg><span>信息</span></button>
+  </footer>
+</div>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div id="modal-root"></div>
+
+<input type="file" id="file-photos" multiple accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden>
+<input type="file" id="file-folder" webkitdirectory directory multiple hidden>
+<input type="file" id="file-import" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden>
+<input type="file" id="file-import-multi" multiple accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" hidden>
+
+<script src="/static/js/viewer.js"></script>
+<script src="/static/js/api.js"></script>
+<script src="/static/js/stitch.js"></script>
+<script src="/static/js/library.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+.git
+.venv
+venv
+__pycache__
+*.pyc
+data/
+build/
+dist/
+release/
+docs/
+docs_private/
+tests/
+.workbuddy/

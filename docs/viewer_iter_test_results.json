@@ -1,0 +1,67 @@
+[
+  {
+    "name": "HTML/DOM no comments & selects valid",
+    "pass": true,
+    "detail": "{\"commentsInDom\":false,\"selectCount\":2}"
+  },
+  {
+    "name": "Served HTML/CSS/JS comment-free",
+    "pass": true,
+    "detail": "{\"htmlHasComment\":false,\"cssHasComment\":false,\"jsHasComment\":false}"
+  },
+  {
+    "name": "XHR progress tracking",
+    "pass": true,
+    "detail": "{\"count\":3,\"last\":1,\"w\":6144}"
+  },
+  {
+    "name": "Partial initial framing & FOV cap",
+    "pass": true,
+    "detail": "{\"partial\":true,\"fovDeg\":62.34939759036144,\"maxFovDeg\":92.16867469879516}"
+  },
+  {
+    "name": "Partial pan clamp keeps view in coverage",
+    "pass": true,
+    "detail": "{\"yawOffDeg\":-82.53441053163229,\"pitchOffDeg\":0,\"limY\":82.53441053163229,\"limP\":0}"
+  },
+  {
+    "name": "Scene switch buttons visible when library>1",
+    "pass": true,
+    "detail": "hidden=false, lib=13"
+  },
+  {
+    "name": "Next button switches to another panorama and keeps view angle",
+    "pass": true,
+    "detail": "title \"GPU去色差修复 · 100_0640（默认智能接缝）\" -> \"FC3682 720 全景 · 12-24 23:21\", yaw=0.100"
+  },
+  {
+    "name": "PageDown keyboard switches scene",
+    "pass": true,
+    "detail": "\"FC3682 720 全景 · 12-24 23:21\" -> \"去重影修复 · 100_0641 水平局部（默认智能接缝）\""
+  },
+  {
+    "name": "Auto-rotate active normally & pauses 2s after drag then resumes",
+    "pass": true,
+    "detail": "autoΔ=2.08° pauseΔ=0.00° resumeΔ=1.26°"
+  },
+  {
+    "name": "HUD auto-hides when idle & reappears on move",
+    "pass": true,
+    "detail": "hid=true opacity=0, woke_hud-hidden=false"
+  },
+  {
+    "name": "Gyro starts aligned (no jump) and tracks smoothly when turning",
+    "pass": true,
+    "detail": "jumpOnEnable=0.00° (alpha 40->60) turn=-20.00°"
+  },
+  {
+    "name": "UI stitch job runs new k2+IRLS seam engine",
+    "pass": true,
+    "detail": "{\"status\":\"done\",\"blend\":\"seam\",\"k2\":-0.0461,\"rms\":0.82,\"itemId\":\"ab66de0f15\"}"
+  },
+  {
+    "name": "Zero console/page errors & warnings across all tests",
+    "pass": true,
+    "detail": "clean"
+  }
+]

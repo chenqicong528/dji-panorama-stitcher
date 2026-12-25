@@ -1,0 +1,51 @@
+{
+ "sky_color": {
+  "no_compensation": {
+   "psnr_db": 26.08,
+   "ssim": 0.9901,
+   "mae": 9.75,
+   "mse": 160.39,
+   "shift_dx": -0.15,
+   "shift_dy": 0.18,
+   "shift_response": 0.969,
+   "mean_out_rgb": [
+    108.5,
+    120.3,
+    149.0
+   ],
+   "mean_ref_rgb": [
+    105.7,
+    117.2,
+    144.9
+   ],
+   "valid_fraction": 0.733
+  },
+  "default_seam": {
+   "psnr_db": 43.1,
+   "ssim": 0.9951,
+   "mae": 1.11,
+   "mse": 3.18,
+   "shift_dx": -0.1,
+   "shift_dy": 0.17,
+   "shift_response": 0.98,
+   "mean_out_rgb": [
+    105.7,
+    117.1,
+    145.1
+   ],
+   "mean_ref_rgb": [
+    105.7,
+    117.2,
+    144.9
+   ],
+   "valid_fraction": 0.733
+  }
+ },
+ "parallax_deghost": {
+  "smooth_lapVar": 7611.0,
+  "seam_lapVar": 10215.5,
+  "gt_lapVar": 25709.5,
+  "smooth_full_psnr": 20.56,
+  "seam_full_psnr": 19.84
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "meta_gpu": {
+  "available": true,
+  "name": "NVIDIA GeForce GTX 1650"
+ },
+ "nvidia_smi_compute_apps": "8616, [N/A]\n2132, [N/A]\n9828, [N/A]\n10588, [N/A]\n7220, [N/A]\n7244, [N/A]\n7212, [N/A]\n13452, [N/A]\n14064, [N/A]\n10420, [N/A]\n852, [N/A]\n2268, [N/A]",
+ "jobs": [
+  {
+   "title": "GPU去色差修复 · 100_0640（默认智能接缝）",
+   "job_id": "9fbbf16619",
+   "status": "done",
+   "job_elapsed_s": 20.37,
+   "wall_s": 20.37,
+   "pipe_s": 18.18,
+   "blend": "seam",
+   "seam_kind": "contrast",
+   "width": 6144,
+   "height": 3072,
+   "rms_after": 1.41,
+   "med_after": 1.01,
+   "item_id": "7db28a585d",
+   "item_blend_mode": "seam",
+   "file": "outputs/pano_20261225_002703_c681.jpg",
+   "initial_yaw": 27.15,
+   "gpu_logs": []
+  },
+  {
+   "title": "GPU去重影修复 · 100_0639（默认智能接缝）",
+   "job_id": "df06b67a12",
+   "status": "done",
+   "job_elapsed_s": 20.36,
+   "wall_s": 20.36,
+   "pipe_s": 18.5,
+   "blend": "seam",
+   "seam_kind": "contrast",
+   "width": 6144,
+   "height": 3072,
+   "rms_after": 1.99,
+   "med_after": 1.29,
+   "item_id": "386b4f9ba4",
+   "item_blend_mode": "seam",
+   "file": "outputs/pano_20261225_002723_84ba.jpg",
+   "initial_yaw": 145.2,
+   "gpu_logs": []
+  }
+ ],
+ "job_9fbbf16619_gpu_logs": [
+  {
+   "t": 7.76,
+   "stage": "exposure",
+   "text": "CUDA GPU 加速已启用（NVIDIA GeForce GTX 1650）：GPU 探针投影与色彩拟合…"
+  },
+  {
+   "t": 11.1,
+   "stage": "render",
+   "text": "智能接缝去重影融合（GPU 加速 · 6144×3072）…"
+  },
+  {
+   "t": 15.03,
+   "stage": "render",
+   "text": "接缝归属完成（contrast），正在GPU 加速渲染融合…"
+  }
+ ]
+}

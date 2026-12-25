@@ -1,0 +1,105 @@
+name: build-packages
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version label for manual build (e.g. 1.0.0)"
+        required: false
+        default: "1.0.0"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: windows-x64
+          - os: ubuntu-latest
+            target: linux-x64
+          - os: macos-14
+            target: macos-arm64
+          - os: macos-13
+            target: macos-x86_64
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies and PyInstaller
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pyinstaller
+
+      - name: Smoke test and web comment check
+        run: |
+          python -c "from app.pano.pipeline import StitchOptions; o = StitchOptions(); assert o.blend == 'seam'; print('StitchOptions OK', o.blend)"
+          python scripts/check_web_clean.py
+
+      - name: Compute version label
+        shell: bash
+        env:
+          INPUT_VER: ${{ inputs.version }}
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            VER="${GITHUB_REF#refs/tags/}"; VER="${VER#v}"
+          else
+            VER="${INPUT_VER:-1.0.0}"; VER="${VER#v}"
+          fi
+          echo "PKGVER=$VER" >> "$GITHUB_ENV"
+
+      - name: Build native portable package and source archives
+        run: python packaging/build_package.py --version ${{ env.PKGVER }}
+
+      - name: Upload workflow artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: AeroPano-${{ matrix.target }}
+          path: |
+            release/AeroPano-${{ env.PKGVER }}-${{ matrix.target }}.*
+          if-no-files-found: error
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/')
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Download all native package artifacts
+        uses: actions/download-artifact@v4
+        with:
+          pattern: AeroPano-*
+          path: release
+          merge-multiple: true
+
+      - name: Build source archives and combined SHA256SUMS
+        shell: bash
+        run: |
+          python packaging/build_package.py --version "${GITHUB_REF#refs/tags/}" --source-only
+          cd release
+          sha256sum AeroPano-*.zip AeroPano-*.tar.gz > SHA256SUMS.txt
+
+      - name: Create GitHub Release and upload all packages
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          TAG="${GITHUB_REF#refs/tags/}"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "AeroPano $TAG · 大疆 720 全景拼接" --notes-file release/RELEASE_NOTES.md
+          gh release upload "$TAG" release/AeroPano-*.zip release/AeroPano-*.tar.gz release/SHA256SUMS.txt --clobber

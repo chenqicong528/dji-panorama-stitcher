@@ -1,0 +1,128 @@
+[
+ {
+  "sw": 1024,
+  "method": "dp_color",
+  "time_s": 2.53,
+  "seam_px": 11050,
+  "seam_grad_mean": 8.21,
+  "frac_g_gt30": 0.054
+ },
+ {
+  "sw": 1024,
+  "method": "dp_colorgrad",
+  "time_s": 2.72,
+  "seam_px": 10655,
+  "seam_grad_mean": 10.03,
+  "frac_g_gt30": 0.081
+ },
+ {
+  "sw": 1024,
+  "method": "voronoi",
+  "time_s": 0.51,
+  "seam_px": 9827,
+  "seam_grad_mean": 13.45,
+  "frac_g_gt30": 0.135
+ },
+ {
+  "sw": 1024,
+  "method": "gc_color",
+  "time_s": 9.56,
+  "seam_px": 10791,
+  "seam_grad_mean": 9.91,
+  "frac_g_gt30": 0.085
+ },
+ {
+  "sw": 1024,
+  "method": "gc_colorgrad",
+  "time_s": 25.88,
+  "seam_px": 8943,
+  "seam_grad_mean": 14.43,
+  "frac_g_gt30": 0.144
+ },
+ {
+  "sw": 1280,
+  "method": "dp_color",
+  "time_s": 3.39,
+  "seam_px": 13760,
+  "seam_grad_mean": 7.54,
+  "frac_g_gt30": 0.049
+ },
+ {
+  "sw": 1280,
+  "method": "dp_colorgrad",
+  "time_s": 3.83,
+  "seam_px": 12971,
+  "seam_grad_mean": 9.02,
+  "frac_g_gt30": 0.067
+ },
+ {
+  "sw": 1280,
+  "method": "voronoi",
+  "time_s": 0.6,
+  "seam_px": 12318,
+  "seam_grad_mean": 12.21,
+  "frac_g_gt30": 0.113
+ },
+ {
+  "sw": 1280,
+  "method": "gc_color",
+  "time_s": 20.04,
+  "seam_px": 13588,
+  "seam_grad_mean": 8.62,
+  "frac_g_gt30": 0.064
+ },
+ {
+  "sw": 1280,
+  "method": "gc_colorgrad",
+  "time_s": null,
+  "note": "timeout >40s"
+ },
+ {
+  "sw": 1536,
+  "method": "dp_color",
+  "time_s": 4.62,
+  "seam_px": 16600,
+  "seam_grad_mean": 7.35,
+  "frac_g_gt30": 0.046
+ },
+ {
+  "sw": 1536,
+  "method": "dp_colorgrad",
+  "time_s": 6.18,
+  "seam_px": 15995,
+  "seam_grad_mean": 8.28,
+  "frac_g_gt30": 0.059
+ },
+ {
+  "sw": 1536,
+  "method": "voronoi",
+  "time_s": 1.07,
+  "seam_px": 14799,
+  "seam_grad_mean": 11.51,
+  "frac_g_gt30": 0.107
+ },
+ {
+  "sw": 1920,
+  "method": "dp_color",
+  "time_s": 8.51,
+  "seam_px": 20332,
+  "seam_grad_mean": 6.57,
+  "frac_g_gt30": 0.038
+ },
+ {
+  "sw": 1920,
+  "method": "dp_colorgrad",
+  "time_s": 9.46,
+  "seam_px": 19814,
+  "seam_grad_mean": 7.51,
+  "frac_g_gt30": 0.048
+ },
+ {
+  "sw": 1920,
+  "method": "voronoi",
+  "time_s": 1.23,
+  "seam_px": 18532,
+  "seam_grad_mean": 10.93,
+  "frac_g_gt30": 0.107
+ }
+]
