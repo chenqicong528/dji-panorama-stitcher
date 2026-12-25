@@ -49,7 +49,8 @@
 | **跨平台源码包（所有系统）** | [AeroPano-1.0.0-source.zip](https://github.com/chenqicong528/dji-panorama-stitcher/releases/latest/download/AeroPano-1.0.0-source.zip) / [tar.gz](https://github.com/chenqicong528/dji-panorama-stitcher/releases/latest/download/AeroPano-1.0.0-source.tar.gz) | 见下方「快速开始（源码运行）」 |
 | **SHA-256 校验清单** | [SHA256SUMS.txt](https://github.com/chenqicong528/dji-panorama-stitcher/releases/latest/download/SHA256SUMS.txt) | `Get-FileHash`（Win）或 `shasum -a 256`（mac/Linux） |
 
-- **macOS / Linux 原生包**由 GitHub Actions 在真实 `macos-15`（arm64）、`macos-15-intel`（x86_64）、`ubuntu-latest` 跑器上自动打包并上传到 Release（见「跨平台打包与自动发布」）。如果刚发版时原生 CI 包还在排队构建，稍等几分钟刷新 Releases 页面即可全部到齐，或用源码包直接运行。
+- **macOS / Linux 原生包**由 GitHub Actions 在真实 `macos-15`（arm64）、`macos-15-intel`（x86_64）、`ubuntu-latest`、`windows-latest` 跑器上自动打包并上传到 Release（见「跨平台打包与自动发布」）。Windows、Linux、macOS Intel 三个包独立流水线约 4 分钟内到齐；Apple Silicon（`macos-15` arm64）因 GitHub 官方 arm64 公共池常有容量排队，拆成独立异步任务，抢到 runner 后自动补传并合并 `SHA256SUMS.txt`。
+- **M 系列 Mac 在 arm64 包尚未补齐时的立即可用方案**：① 直接用下方源码包运行 `bash setup.sh`（原生 arm64 Python 运行，1 分钟装好，功能与 GPU 之外的便携包一致）；② 下载上面的 `macos-x86_64` Intel 包，在开启 Rosetta 2 的 macOS 上可直接运行（`softwareupdate --install-rosetta --agree-to-license`），首次打开如遇拦截执行 `xattr -cr 解压目录`。
 - 预编译便携包默认使用 **CPU 计算**（功能完整）。要开启 **NVIDIA CUDA GPU 加速**请用源码方式安装对应 CuPy 包（见 GPU 加速一节）。
 
 > **完整跨平台安装、Docker、本机打包、GitHub Actions 自动发布与故障排查教程**：见 **[docs/INSTALL_AND_PACKAGING.md](docs/INSTALL_AND_PACKAGING.md)**（逐命令可复制）。
@@ -195,7 +196,7 @@ python packaging/build_package.py --version 1.0.0
 
 ### GitHub Actions 自动构建 4 路原生包并上传到 Releases
 仓库自带 `.github/workflows/build-release.yml`：
-- **正式发版**：`git tag v1.0.0 && git push origin v1.0.0` → 自动在 `windows-latest`、`macos-15 (arm64)`、`macos-15-intel (x86_64)`、`ubuntu-latest` 四个原生环境并行打包、跑测试，并自动汇总上传到 `v1.0.0` Release；
+- **正式发版**：`git tag v1.0.0 && git push origin v1.0.0` → 自动在 `windows-latest`、`macos-15-intel (x86_64)`、`ubuntu-latest` 并行打包上传，同时 `macos-15 (arm64)` 独立并行打包（规避 GitHub arm64 池拥堵拖累其他包发布），成功后自动追加到同一 Release 并合并校验表；也支持 Actions 页面 `Run workflow` 手动触发指定版本号上传到对应 `v<version>` Release；
 - **手动试打包**：GitHub 网页 **Actions → build-packages → Run workflow** 填版本号 → 运行完成后在该次运行页面底部 **Artifacts** 下载各系统压缩包。
 
 逐步操作说明见 **[打包与自动发布教程第 8–9 节](docs/INSTALL_AND_PACKAGING.md#8-开发者本机打包教程pyinstaller)**。

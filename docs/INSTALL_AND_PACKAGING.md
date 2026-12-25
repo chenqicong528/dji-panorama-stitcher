@@ -361,14 +361,16 @@ git tag v1.0.0
 git push origin v1.0.0
 ```
 推送 tag 后：
-1. 打开仓库顶部 **Actions** 标签页，能看到 `build-packages` 工作流开始运行，里面有 4 个并行构建任务；
-2. 4 个任务全部跑完（通常 5–10 分钟）后，`release` 汇总任务会自动把全部原生包、源码包和 `SHA256SUMS.txt` 上传（或合并上传到已存在的同 tag）到 **Releases → v1.0.0** 页面；
-3. 任何人打开 Releases 页面就能一键下载对应系统的压缩包。
+1. 打开仓库顶部 **Actions** 标签页，能看到 `build-packages` 工作流开始运行。Windows、Linux、macOS Intel 三个平台在 `build` 矩阵中并行构建，Apple Silicon（`build-arm64`）作为独立并行任务构建；
+2. 前三个稳定平台约 2.5–4 分钟构建完成，`release` 任务立即把这三个原生包、源码包和 `SHA256SUMS.txt` 上传（或覆盖更新到已存在的同 tag）到 **Releases → v1.0.0** 页面；
+3. `macos-arm64` 任务一旦从 GitHub Apple Silicon 公共池抢到 runner 并构建成功，独立的 `release-arm64` 任务会自动把 `AeroPano-<版本>-macos-arm64.tar.gz` 追加到同一个 Release，并合并更新 `SHA256SUMS.txt`（两个上传任务用 `concurrency` 互斥串行，不会互相覆盖校验表）。
+4. 为什么拆开：`macos` arm64 公共池在高峰期常出现官方提示 `Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times`，若与其他包共用 `needs: build` 矩阵汇总，arm64 排队超时取消会导致其他三个已经打好的包也无法发布。拆开后互不影响。
 
-### 方式 B：网页手动触发（先打包测试，不创建 Release）
+### 方式 B：网页手动触发（按指定版本号构建并发布到 Release）
 1. 打开 GitHub 仓库网页顶部 **Actions** → 左侧选 **`build-packages`**。
-2. 点右侧 **Run workflow** 下拉按钮，填入版本号（如 `1.0.1`）点绿色按钮运行。
-3. 等待运行结束后，进入这次运行详情页，拉到底部 **Artifacts** 区域，可分别下载 `AeroPano-windows-x64`、`AeroPano-macos-arm64`、`AeroPano-macos-x86_64`、`AeroPano-linux-x64` 压缩产物（每个 Artifact 内含原生便携包与源码包）。
+2. 点右侧 **Run workflow** 下拉按钮，选择分支 `main`，填入版本号（如 `1.0.1`）点绿色按钮运行。
+3. 流水线会自动计算 tag `v1.0.1`（若填 `v1.0.1` 会自动去掉重复的 `v`），把打好的包发布到 `v1.0.1` Release（若该 Release 已存在则覆盖同名附件并更新 `SHA256SUMS.txt`）；运行详情页底部的 **Artifacts** 区域也会保留 `AeroPano-windows-x64`、`AeroPano-macos-arm64`（如已产出）、`AeroPano-macos-x86_64`、`AeroPano-linux-x64` 工作流产物备查。
+4. 如果 `macos-arm64` 因 GitHub 容量不足显示 `continue-on-error` 取消，可直接在 Actions 运行页点 **Re-run failed jobs** 单独重排该任务；重排成功后 `release-arm64` 会自动补齐 Release 附件。M 系列 Mac 急需使用时也可直接用源码包 `bash setup.sh` 原生运行，或用 Rosetta 2 运行 `macos-x86_64` 包。
 
 ### 如果你 Fork 了这个仓库想自己跑
 - GitHub 默认对 Fork 仓库关闭 Actions 自动触发：第一次进 **Actions** 页面点 **I understand my workflows, go ahead and enable them** 开启即可。

@@ -24,8 +24,6 @@ jobs:
             target: windows-x64
           - os: ubuntu-latest
             target: linux-x64
-          - os: macos-15
-            target: macos-arm64
           - os: macos-15-intel
             target: macos-x86_64
     runs-on: ${{ matrix.os }}
@@ -70,10 +68,57 @@ jobs:
             release/AeroPano-${{ env.PKGVER }}-${{ matrix.target }}.*
           if-no-files-found: error
 
+  build-arm64:
+    runs-on: macos-15
+    continue-on-error: true
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Install Python dependencies and PyInstaller
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pyinstaller
+
+      - name: Smoke test and web comment check
+        run: |
+          python -c "from app.pano.pipeline import StitchOptions; o = StitchOptions(); assert o.blend == 'seam'; print('StitchOptions OK', o.blend)"
+          python scripts/check_web_clean.py
+
+      - name: Compute version label
+        shell: bash
+        env:
+          INPUT_VER: ${{ inputs.version }}
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            VER="${GITHUB_REF#refs/tags/}"; VER="${VER#v}"
+          else
+            VER="${INPUT_VER:-1.0.0}"; VER="${VER#v}"
+          fi
+          echo "PKGVER=$VER" >> "$GITHUB_ENV"
+
+      - name: Build macOS arm64 native package
+        run: python packaging/build_package.py --version ${{ env.PKGVER }}
+
+      - name: Upload macOS arm64 artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: AeroPano-macos-arm64
+          path: |
+            release/AeroPano-${{ env.PKGVER }}-macos-arm64.*
+          if-no-files-found: error
+
   release:
     if: startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch'
     needs: build
     runs-on: ubuntu-latest
+    concurrency:
+      group: aeropano-release-upload
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v7
 
@@ -114,4 +159,48 @@ jobs:
             VER="${INPUT_VER:-1.0.0}"; VER="${VER#v}"; TAG="v$VER"
           fi
           gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "AeroPano $TAG · 大疆 720 全景拼接" --notes-file release/RELEASE_NOTES.md
+          gh release edit "$TAG" --notes-file release/RELEASE_NOTES.md
           gh release upload "$TAG" release/AeroPano-*.zip release/AeroPano-*.tar.gz release/SHA256SUMS.txt --clobber
+
+  release-arm64:
+    if: ${{ always() && !cancelled() && (startsWith(github.ref, 'refs/tags/') || github.event_name == 'workflow_dispatch') }}
+    needs: build-arm64
+    runs-on: ubuntu-latest
+    concurrency:
+      group: aeropano-release-upload
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Download macOS arm64 artifact if produced
+        uses: actions/download-artifact@v8
+        with:
+          pattern: AeroPano-macos-arm64
+          path: release
+          merge-multiple: true
+          if-no-files-found: ignore
+
+      - name: Upload macOS arm64 package and merge SHA256SUMS
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          INPUT_VER: ${{ inputs.version }}
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            TAG="${GITHUB_REF#refs/tags/}"; VER="${TAG#v}"
+          else
+            VER="${INPUT_VER:-1.0.0}"; VER="${VER#v}"; TAG="v$VER"
+          fi
+          PKG="release/AeroPano-${VER}-macos-arm64.tar.gz"
+          if [ ! -f "$PKG" ]; then
+            echo "macos-arm64 package was not produced (GitHub arm64 runner capacity); main packages are already released."
+            exit 0
+          fi
+          mkdir -p /tmp/rel
+          gh release download "$TAG" -p SHA256SUMS.txt -D /tmp/rel --clobber 2>/dev/null || true
+          ( grep -v 'macos-arm64\.tar\.gz$' /tmp/rel/SHA256SUMS.txt 2>/dev/null || true ) > release/SHA256SUMS.new
+          ( cd release && sha256sum "AeroPano-${VER}-macos-arm64.tar.gz" ) >> release/SHA256SUMS.new
+          LC_ALL=C sort -u release/SHA256SUMS.new -o release/SHA256SUMS.txt
+          rm -f release/SHA256SUMS.new
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "AeroPano $TAG · 大疆 720 全景拼接" --notes-file release/RELEASE_NOTES.md
+          gh release upload "$TAG" "$PKG" release/SHA256SUMS.txt --clobber
