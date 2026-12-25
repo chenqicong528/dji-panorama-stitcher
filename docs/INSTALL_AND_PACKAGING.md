@@ -348,8 +348,8 @@ codesign --force --deep --sign "Developer ID Application: Your Name (TEAMID)" di
 
 仓库已内置 `.github/workflows/build-release.yml`，会在 GitHub 提供的**真实原生跑器**上自动构建：
 - `windows-latest` → `AeroPano-<版本>-windows-x64.zip`
-- `macos-14`（Apple Silicon arm64） → `AeroPano-<版本>-macos-arm64.tar.gz`
-- `macos-13`（Intel x86_64） → `AeroPano-<版本>-macos-x86_64.tar.gz`
+- `macos-15`（Apple Silicon arm64） → `AeroPano-<版本>-macos-arm64.tar.gz`
+- `macos-15-intel`（Intel x86_64） → `AeroPano-<版本>-macos-x86_64.tar.gz`
 - `ubuntu-latest`（Linux x86_64） → `AeroPano-<版本>-linux-x64.tar.gz`
 外加全平台源码包 `source.zip` / `source.tar.gz` 与汇总 `SHA256SUMS.txt`。
 
